@@ -11,12 +11,14 @@ The bot's own source and its reference notes live in the sibling folder `../funn
 - **Edit `pages/*.html`, never the generated `*.html` in the root.** Then run `node build.js`
   (no dependencies) and commit both the page sources and the generated files.
 - Each page starts with `<!-- title: … | description: … -->`. The description is also the
-  link-preview text.
+  link-preview text. Add `| hero: banner.png` to show the banner above the title (the owner
+  wants the banner first on the Introduction page).
 - `build.js` holds the shared layout: top bar, sidebar (`NAV` sets order and groups), breadcrumb,
   "On this page" outline (built from `<h2 id>` / `<h3 id>`), previous/next links, footer, and the
   link-preview meta tags.
 - `style.css`: standard docs layout. Fonts: **Inter** (text) and **JetBrains Mono** (code), from
-  Google Fonts. Light and dark themes follow the system setting.
+  Google Fonts. **Always light** (`color-scheme: light`): the owner doesn't want a black background,
+  so don't add a dark theme. (Discord message previews stay dark on purpose: they mimic the app.)
 - `site.js`: mobile menu, copy buttons on code blocks, outline highlighting.
 
 ## Page components
@@ -49,4 +51,4 @@ Headless Edge can screenshot pages (it won't go narrower than 496px):
     "/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless=new --hide-scrollbars \
       --window-size=1440,1000 --screenshot=out.png "file:///<full path>/index.html"
 
-Add `--blink-settings=preferredColorScheme=1` for light mode (`0` for dark).
+Add `--blink-settings=preferredColorScheme=0` to confirm the page stays light when the system is dark.

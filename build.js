@@ -28,7 +28,7 @@ function load(slug) {
   const meta = Object.fromEntries(
     (raw.match(/<!--([\s\S]*?)-->/)?.[1] ?? '').split('|').map((kv) => kv.split(':').map((x) => x.trim()))
       .filter(([k]) => k).map(([k, ...v]) => [k, v.join(':')]));
-  return { slug, title: meta.title, description: meta.description ?? '', body: raw.replace(/<!--[\s\S]*?-->/, '').trim() };
+  return { slug, title: meta.title, description: meta.description ?? '', hero: meta.hero, body: raw.replace(/<!--[\s\S]*?-->/, '').trim() };
 }
 
 const order = NAV.flatMap((g) => g.pages);
@@ -100,6 +100,7 @@ function render(page) {
     </aside>
 
     <main class="content">
+      ${page.hero ? `<img class="hero" src="${page.hero}" alt="Produce Discord 101 banner: a pink pyramid logo with a crown and the Discord mascot" width="1200" height="762">` : ''}
       <div class="breadcrumb">${esc(group)}</div>
       <article>
         <h1>${esc(page.title)}</h1>
