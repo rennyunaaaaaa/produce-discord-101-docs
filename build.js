@@ -89,7 +89,7 @@ function render(page) {
     <nav class="top-links">
       <a href="how-to-play.html">Play</a>
       <a href="self-hosting.html">Self-host</a>
-      <a href="${REPO}">GitHub</a>
+      <a href="${DOCS_REPO}">GitHub</a>
     </nav>
   </header>
 
