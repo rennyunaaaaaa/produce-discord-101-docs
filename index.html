@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produce Discord 101 · Docs</title>
+  <meta name="description" content="Produce Discord 101: an idol survival battle royale bot for Discord. One click to join, everything else is random.">
+  <meta property="og:title" content="Produce Discord 101">
+  <meta property="og:description" content="An idol survival battle royale for Discord. One click to join, shade and lip syncs included.">
+  <meta property="og:image" content="banner.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand"><span>👑</span> Produce Discord 101</div>
+  <nav>
+    <div class="group">Playing</div>
+    <a href="#what">What it is</a>
+    <a href="#play">How to play</a>
+    <a href="#season">A season, step by step</a>
+    <a href="#placements">Placements</a>
+    <a href="#styles">Styles &amp; skills</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#commands">Commands</a>
+    <div class="group">Running it</div>
+    <a href="#timing">Timing</a>
+    <a href="#setup">Self-hosting</a>
+    <a href="#customize">Customizing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="repo" href="https://github.com/GH_USER/produce-discord-101">View the bot on GitHub</a>
+</aside>
+
+<main>
+  <div class="hero"><img src="banner.png" alt="Produce Discord 101 logo: a pink pyramid with a crown and the Discord mascot"></div>
+
+  <div class="tagline">
+    <h1>An idol survival battle royale for Discord</h1>
+    <p>Press one button to join. Jo Kwon hosts, the shade flows, and only one trainee debuts as #1.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>1 click</b><span>to join</span></div>
+    <div class="stat"><b>1–100</b><span>players</span></div>
+    <div class="stat"><b>≤ 10</b><span>episodes + finale</span></div>
+    <div class="stat"><b>&lt; 30 min</b><span>per season, guaranteed</span></div>
+  </div>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="what">
+    <h2>What it is</h2>
+    <p class="lead">A fully automatic competition show that runs in a Discord channel.</p>
+    <p>Players join with one click and compete under their Discord name. Their style, skills, challenge results, judging and lip syncs are all random, so nobody needs to do anything after joining except watch and trash-talk. Each episode has a challenge, a runway, judges' placements, backstage drama and lip sync battles. Losers <b>leave the program</b> until the finale crowns a #1 trainee.</p>
+    <p>If not enough people join, idols from recent girl groups (Wonyoung, Karina, Hanni, Kazuha, Ryujin and more) fill the empty spots.</p>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="play">
+    <h2>How to play</h2>
+    <p class="lead">For players: three steps, and only the first one needs you.</p>
+    <ol class="steps">
+      <li><b>Join</b> When someone posts trainee recruitment, press <b>💄 Join</b> (or type <code>/produce join</code>). You'll see your random style privately.</li>
+      <li><b>Wait for the season to start</b> Recruitment closes after 90 seconds by default, or when the host presses <b>🎬 Start now</b>.</li>
+      <li><b>Watch</b> Episodes post on their own every few seconds. Check your stats any time with <code>/produce me</code> and the standings with <code>/produce record</code>.</li>
+    </ol>
+
+    <h3>What it looks like</h3>
+    <div class="discord">
+      <div class="bot"><i>👑</i> Produce Discord 101 <small>APP</small></div>
+      <div class="embed">
+        <div class="title">📺 Episode 2: The Triple-Look Ball</div>
+        🎙️ <b>Jo Kwon:</b> “Some of you are future idols. Some of you are… here. Let’s begin.”<br><br>
+        <i>Three looks, one night, and at least one of them handmade. Let the ball begin!</i><br>
+        👗 Runway: <b>Monochrome Madness</b> (counts double!)<br><br>
+        🏆 <b>Challenge winner!</b> <b>Sapphire</b> absolutely ate this challenge. The judges were gagging!<br>
+        ✨ <b>High:</b> <b>Wonyoung</b> and <b>Kai</b><br>
+        🟢 <b>Safe:</b> <b>mr. potato</b> and <b>luna</b><br><br>
+        🚨 <b>Up for elimination:</b><br>
+        <b>nightowl</b> seemed lost for most of the challenge.<br>
+        <b>Biscuit</b> played it a bit too small.
+        <div class="foot">7 trainees remain</div>
+      </div>
+      <div class="embed red">
+        <div class="title">🎤 Lip Sync Showdown</div>
+        🎵 <b>“Supernova” (aespa)</b>: <b>Biscuit</b> 🆚 <b>nightowl</b><br>
+        🥀 <b>Biscuit</b> turned the song into a three-act tragedy. Stunning.<br>
+        ✨ <b>nightowl</b> pulled the string… and nothing happened.<br>
+        ➡️ <b>Biscuit</b>, you may stay. 💖 <b>nightowl</b>, the national producers have spoken. You are leaving the program. 💼
+        <div class="foot">🍸 Backstage: Karina started a group chat without luna. luna found out. · 6 trainees remain</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="season">
+    <h2>A season, step by step</h2>
+    <ol class="steps">
+      <li><b>Recruitment</b> <code>/produce create</code> posts a lobby with <b>Join</b>, <b>Leave</b> and <b>Start now</b> buttons. It stays open 90 seconds by default (15 seconds to 10 minutes). Up to 100 people can join.</li>
+      <li><b>Meet the trainees</b> Idol trainees fill the cast if needed, and the bot introduces everyone grouped by style.</li>
+      <li><b>Episodes</b> Each one posts two messages:
+        <ul>
+          <li><b>Results:</b> Jo Kwon opens, a challenge and runway theme are revealed, then the judges name the challenge winner, the best runway look, the highs, the safes, the lows and who's up for elimination.</li>
+          <li><b>Lip syncs:</b> the bottom trainees pair off to a K-pop song. The loser of each pair leaves the program. Once a season, if both are incredible, both may stay.</li>
+        </ul>
+      </li>
+      <li><b>Finale</b> The top 3 perform a final solo stage, and their whole track record counts. The best two lip sync for the #1 spot. The winner is pinged and the full track record table is posted.</li>
+    </ol>
+
+    <h3>Lip sync moves</h3>
+    <p>Each trainee picks a move at random. Your <b>Lip Sync</b> skill matters most, but the move adds risk:</p>
+    <table>
+      <tr><th>Move</th><th>What it does</th></tr>
+      <tr><td>💥 Death Drop</td><td>Big risk: stuns the crowd or lands with a thud.</td></tr>
+      <tr><td>🥀 Feel Every Lyric</td><td>Steady and emotional. Rarely a disaster.</td></tr>
+      <tr><td>✨ Costume Reveal</td><td>A huge boost the first time. Try it again and the crowd has seen that trick before.</td></tr>
+    </table>
+
+    <h3>Hidden strategies</h3>
+    <p>Behind the scenes, each trainee also plays it safe, goes big, or rehearses all night every episode. Rehearsing helps now but leaves them tired for the next challenge. That's why even strong trainees sometimes flop.</p>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="placements">
+    <h2>Placements</h2>
+    <p class="lead">Every trainee gets one placement per episode. They make up the track record shown at the end.</p>
+    <table>
+      <tr><th>Tag</th><th>Meaning</th></tr>
+      <tr><td><span class="tag t-win">WIN</span></td><td>Won the challenge.</td></tr>
+      <tr><td><span class="tag t-high">HIGH</span></td><td>Among the best, but didn't win.</td></tr>
+      <tr><td><span class="tag t-safe">SAFE</span></td><td>Middle of the pack.</td></tr>
+      <tr><td><span class="tag t-low">LOW</span></td><td>Safe, just barely.</td></tr>
+      <tr><td><span class="tag t-btm">BTM</span></td><td>Lip synced and survived.</td></tr>
+      <tr><td><span class="tag t-elim">ELIM</span></td><td>Lost the lip sync and left the program.</td></tr>
+      <tr><td><span class="tag t-winner">WINNER</span></td><td>Debuted as #1. RUNNER-UP and 3RD are shown for the other finalists.</td></tr>
+    </table>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="styles">
+    <h2>Styles &amp; skills</h2>
+    <p class="lead">Every trainee gets a random style when they join. It decides their strengths on a 1–10 scale.</p>
+    <div class="grid">
+      <div class="card"><h4><span class="emoji">🤡</span>Comedy Queen</h4><p>Strong in comedy and improv. Struggles with design.</p></div>
+      <div class="card"><h4><span class="emoji">👑</span>Pageant Princess</h4><p>Strong on the runway and in lip syncs. Not a comedian.</p></div>
+      <div class="card"><h4><span class="emoji">💃</span>Dancing Diva</h4><p>Strong in dance and lip syncs. Can't sew.</p></div>
+      <div class="card"><h4><span class="emoji">🧵</span>Fashion Queen</h4><p>Strong in design and on the runway. Weaker at acting.</p></div>
+      <div class="card"><h4><span class="emoji">🎭</span>Theatre Kid</h4><p>Strong in acting and dance. Weaker at design.</p></div>
+      <div class="card"><h4><span class="emoji">🪩</span>Camp Queen</h4><p>Good at comedy, improv and design. A bit of everything, with flair.</p></div>
+      <div class="card"><h4><span class="emoji">⭐</span>All-Rounder</h4><p>Solid at everything, the best at nothing.</p></div>
+    </div>
+    <p>The seven skills are <b>Acting, Comedy, Dance, Design, Improv, Runway</b> and <b>Lip Sync</b>. The styles are balanced: in thousands of simulated seasons, each one wins between 8% and 12% of the time.</p>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="challenges">
+    <h2>Challenges</h2>
+    <p class="lead">Episode 1 is always the Talent Show Premiere. After that, challenges rotate without repeats.</p>
+    <table>
+      <tr><th>Challenge</th><th>Skills tested</th></tr>
+      <tr><td>The Talent Show Premiere</td><td>A bit of everything</td></tr>
+      <tr><td>Soap Opera Scandal · Horror Movie Parody · Telenovela Showdown</td><td><b>Acting</b>, Comedy</td></tr>
+      <tr><td>Stand-Up Night · The Celebrity Roast</td><td><b>Comedy</b>, Improv</td></tr>
+      <tr><td>Improv Panic Room · Talk Show Takeover</td><td><b>Improv</b>, Comedy</td></tr>
+      <tr><td>The Impression Game</td><td><b>Improv</b>, <b>Comedy</b>, Acting</td></tr>
+      <tr><td>Music Video Madness · Dance Battle Royale</td><td><b>Dance</b>, Lip Sync</td></tr>
+      <tr><td>The Musical Extravaganza · Rock Opera Night</td><td><b>Acting</b>, <b>Dance</b>, Lip Sync</td></tr>
+      <tr><td>Unconventional Materials · Thrift Shop Couture · Dollar Store Design</td><td><b>Design</b>, Runway (runway counts double)</td></tr>
+      <tr><td>The Triple-Look Ball</td><td><b>Design</b>, <b>Runway</b> (runway counts double)</td></tr>
+      <tr><td>Makeover Mayhem</td><td><b>Design</b>, Runway, Comedy (runway counts double)</td></tr>
+      <tr><td>Girl Group Showdown</td><td><b>Dance</b>, <b>Lip Sync</b>, Acting</td></tr>
+      <tr><td>Infomercial Hustle · Branding Bonanza</td><td><b>Comedy</b>, Improv, Acting</td></tr>
+    </table>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="commands">
+    <h2>Commands</h2>
+    <table>
+      <tr><th>Command</th><th>What it does</th><th>Who</th></tr>
+      <tr><td><code>/produce create</code></td><td>Opens trainee recruitment in the channel. Options: <code>lobby_seconds</code> (15–600, default 90) and <code>min_cast</code> (4–24, default 6).</td><td>Anyone</td></tr>
+      <tr><td><code>/produce join</code></td><td>Join, same as the 💄 Join button.</td><td>Anyone</td></tr>
+      <tr><td><code>/produce leave</code></td><td>Leave before the season starts.</td><td>Players</td></tr>
+      <tr><td><code>/produce start</code></td><td>Start the season now, same as 🎬 Start now.</td><td>Host or server managers</td></tr>
+      <tr><td><code>/produce cancel</code></td><td>Stop the game in this channel.</td><td>Host or server managers</td></tr>
+      <tr><td><code>/produce me</code></td><td>Your style, skill bars and record so far (only you see it).</td><td>Players</td></tr>
+      <tr><td><code>/produce record</code></td><td>The track record so far (only you see it).</td><td>Anyone</td></tr>
+      <tr><td><code>/produce help</code></td><td>A short how-to.</td><td>Anyone</td></tr>
+    </table>
+    <p>One game runs per channel. "Server managers" means members with the <b>Manage Server</b> permission.</p>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="timing">
+    <h2>Timing</h2>
+    <p class="lead">A season always ends within 30 minutes. In practice, it's much shorter.</p>
+    <table>
+      <tr><th>Players</th><th class="num">Show length</th><th class="num">With the longest 10-minute lobby</th></tr>
+      <tr><td>1–5 (idols fill to 6)</td><td class="num">about 1.5 min</td><td class="num">about 11.5 min</td></tr>
+      <tr><td>12–100</td><td class="num">about 3 min</td><td class="num">about 13 min</td></tr>
+    </table>
+    <p>Measured with the offline simulator, assuming slow Discord responses.</p>
+    <h3>How big casts stay short</h3>
+    <p>There are never more than 10 episodes. When there are more trainees than episodes, the cast shrinks by the same proportion each episode, for example <b>100 → 70 → 49 → 35 → 24 → 17 → 12 → 8 → 6 → 4 → 3</b>. Big cuts come early with several lip syncs at once, and the final episodes have single eliminations.</p>
+    <div class="callout">The 30-minute limit is enforced too. If a season ever runs slow, the bot cuts more trainees per episode. As a last resort, Jo Kwon fast-forwards straight to the finale.</div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="setup">
+    <h2>Self-hosting</h2>
+    <p class="lead">Run your own copy of the bot. You need <a href="https://nodejs.org">Node.js</a> 20.12 or newer.</p>
+    <ol class="steps">
+      <li><b>Create the bot</b> In the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>, create an application, open <b>Bot</b>, and copy the token. No privileged intents are needed.</li>
+      <li><b>Invite it</b> Under <b>OAuth2 → URL Generator</b>, tick the <code>bot</code> and <code>applications.commands</code> scopes and these permissions: <b>View Channel, Send Messages, Embed Links, Read Message History</b>. Open the link and pick your server.</li>
+      <li><b>Install and configure</b>
+<pre><code>git clone https://github.com/GH_USER/produce-discord-101.git
+cd produce-discord-101
+npm install
+copy .env.example .env</code></pre>
+        Put your token in <code>.env</code> as <code>DISCORD_TOKEN</code>. Optionally set <code>GUILD_ID</code> to your server's ID so <code>/produce</code> appears instantly there. Without it, the command is registered everywhere but can take a while to show up.</li>
+      <li><b>Run it</b>
+<pre><code>npm start</code></pre>
+        You should see <code>Logged in as …</code> and <code>Registered /produce</code>. Keep the process running, for example on a VPS or a hosting service.</li>
+    </ol>
+    <div class="callout">Keep your bot token secret. If it ever ends up somewhere public, reset it in the Developer Portal right away.</div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="customize">
+    <h2>Customizing</h2>
+    <p class="lead">All of the show's text and tuning lives in two files.</p>
+    <table>
+      <tr><th>File</th><th>What you can change</th></tr>
+      <tr><td><code>src/content.js</code></td><td>Show name, host, styles and their stat ranges, challenges, runway themes, the K-pop song list, idol names, Jo Kwon's lines, backstage drama, judging and verdict lines.</td></tr>
+      <tr><td><code>src/config.js</code></td><td>Pauses between messages, lobby length, max players, default cast size, number of finalists, episode cap, the 30-minute budget.</td></tr>
+    </table>
+    <h3>Adding a song</h3>
+    <p>Add a line to <code>SONGS</code> in <code>src/content.js</code>. The artist is optional:</p>
+<pre><code>'Supernova | aespa',
+'Kiss N Tell | aespa',</code></pre>
+    <h3>Checking your changes</h3>
+    <p><code>npm run simulate</code> plays many seasons offline in a few seconds. It reports the worst-case length for 1 to 100 players, how often each style wins, and prints one full sample season.</p>
+  </section>
+
+  <!-- ─────────────────────────────────────────────── -->
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>How many people are needed to start?</summary>
+      <p>Just one. Idol trainees fill the cast up to 6 by default (change it with <code>min_cast</code>). If nobody joins before the timer runs out, recruitment is cancelled.</p></details>
+    <details><summary>How long do people have to join?</summary>
+      <p>90 seconds by default. The host can set 15 seconds to 10 minutes with <code>lobby_seconds</code>, or press Start now at any time.</p></details>
+    <details><summary>Can players make choices during the season?</summary>
+      <p>No. Like other battle royale bots, everything after joining is random, so the game never waits on anyone.</p></details>
+    <details><summary>Will it ping everyone every round?</summary>
+      <p>No. Names are shown in bold without mentions. Only the winner is pinged at the very end.</p></details>
+    <details><summary>Two people have the same display name. What happens?</summary>
+      <p>The second one gets a number added, for example “luna 2”. The same happens if a player's name matches an idol's.</p></details>
+    <details><summary>Can several games run at once?</summary>
+      <p>Yes, one per channel.</p></details>
+  </section>
+
+  <footer>
+    Produce Discord 101 is a fan-made game, not affiliated with Discord, Mnet or any agency.<br>
+    <a href="https://github.com/GH_USER/produce-discord-101">Bot source on GitHub</a>
+  </footer>
+</main>
+
+</body>
+</html>
