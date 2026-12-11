@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-hosting · Produce Discord 101</title>
+  <meta name="description" content="Run your own copy of the Produce Discord 101 bot:create a Discord application, invite it, configure your token and start it.">
+  <!-- Link previews (Discord, Slack, X, iMessage...). Images and URLs must be absolute. -->
+  <meta name="theme-color" content="#f0647a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Produce Discord 101 Docs">
+  <meta property="og:title" content="Self-hosting · Produce Discord 101">
+  <meta property="og:description" content="Run your own copy of the Produce Discord 101 bot:create a Discord application, invite it, configure your token and start it.">
+  <meta property="og:url" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/self-hosting.html">
+  <meta property="og:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="762">
+  <meta property="og:image:alt" content="Produce Discord 101 logo: a pink pyramid with a crown and the Discord mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <link rel="canonical" href="https://rennyunaaaaaa.github.io/produce-discord-101-docs/self-hosting.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="logo" href="./"><img class="logo-mark" src="logo-small.png" alt="" width="32" height="32"> Produce Discord 101 <span class="badge">Docs</span></a>
+    <nav class="top-links">
+      <a href="how-to-play.html">Play</a>
+      <a href="self-hosting.html">Self-host</a>
+      <a href="https://github.com/rennyunaaaaaa/produce-discord-101">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Documentation">
+        <div class="nav-group">
+          <div class="nav-title">Getting started</div>
+          <a href="./">Introduction</a>
+          <a href="how-to-play.html">How to play</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Gameplay</div>
+          <a href="seasons.html">How a season works</a>
+          <a href="styles-and-challenges.html">Styles and challenges</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Reference</div>
+          <a href="commands.html">Commands</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Running the bot</div>
+          <a href="self-hosting.html" class="active" aria-current="page">Self-hosting</a>
+          <a href="customizing.html">Customizing</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">Running the bot</div>
+      <article>
+        <h1>Self-hosting</h1>
+<p class="lead">Run your own copy of the bot on your computer or a server. Setup takes about ten minutes.</p>
+
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Link to this section">#</a></h2>
+<ul>
+  <li><a href="https://nodejs.org">Node.js</a> 20.12 or newer</li>
+  <li>A Discord account with permission to add bots to your server</li>
+  <li>Access to the <a href="https://github.com/rennyunaaaaaa/produce-discord-101">bot repository</a></li>
+</ul>
+
+<h2 id="create-bot">1. Create the bot<a class="anchor" href="#create-bot" aria-label="Link to this section">#</a></h2>
+<ol class="steps">
+  <li><strong>Create an application</strong> Open the <a href="https://discord.com/developers/applications">Discord Developer Portal</a> and select <strong>New Application</strong>.</li>
+  <li><strong>Copy the token</strong> Open the <strong>Bot</strong> page, select <strong>Reset Token</strong>, and copy it. You'll need it in step 3.</li>
+</ol>
+<p>No privileged gateway intents are needed, so you can leave them all off.</p>
+
+<h2 id="invite">2. Invite it to your server<a class="anchor" href="#invite" aria-label="Link to this section">#</a></h2>
+<p>On the <strong>OAuth2</strong> page, open the URL generator and select:</p>
+<div class="table-wrap"><table>
+  <tr><th>Setting</th><th>Value</th></tr>
+  <tr><td>Scopes</td><td><code>bot</code>, <code>applications.commands</code></td></tr>
+  <tr><td>Bot permissions</td><td>View Channels, Send Messages, Embed Links, Read Message History</td></tr>
+</table></div>
+<p>Open the generated link and pick your server.</p>
+
+<h2 id="install">3. Install and configure<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+<pre><code>git clone https://github.com/rennyunaaaaaa/produce-discord-101.git
+cd produce-discord-101
+npm install</code></pre>
+<p>Create a file called <code>.env</code> in the project folder (copy <code>.env.example</code> to start) and fill it in:</p>
+<pre><code>DISCORD_TOKEN=your-bot-token
+GUILD_ID=your-server-id</code></pre>
+<div class="table-wrap"><table>
+  <tr><th>Variable</th><th>Required</th><th>Description</th></tr>
+  <tr><td><code>DISCORD_TOKEN</code></td><td>Yes</td><td>The bot token from step 1.</td></tr>
+  <tr><td><code>GUILD_ID</code></td><td>No</td><td>Your server's ID. Registers <code>/produce</code> in that server instantly. Leave it empty to register the command in every server the bot is in, which can take a while to appear.</td></tr>
+</table></div>
+<div class="callout warn"><div class="callout-title">Keep your token secret</div>Anyone with the token can control your bot. Don't share it or put it in a public repository. If it leaks, reset it in the Developer Portal.</div>
+
+<h2 id="run">4. Run it<a class="anchor" href="#run" aria-label="Link to this section">#</a></h2>
+<pre><code>npm start</code></pre>
+<p>You should see:</p>
+<pre><code>Logged in as Produce Discord 101#1234
+Registered /produce in guild My Server</code></pre>
+<p>Try <code>/produce create</code> in any channel the bot can post in. The bot only runs while this process is running, so for a bot that's always online, run it on a server or a hosting service.</p>
+
+<h2 id="updating">Updating<a class="anchor" href="#updating" aria-label="Link to this section">#</a></h2>
+<pre><code>git pull
+npm install
+npm start</code></pre>
+<p>Games in progress are lost when the bot restarts.</p>
+
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+  <tr><th>Problem</th><th>Fix</th></tr>
+  <tr><td><code>Missing DISCORD_TOKEN</code> on startup</td><td>Create <code>.env</code> in the project folder with your token. If <code>.env</code> is already there, your Node.js is too old to read it: update to 20.12 or newer.</td></tr>
+  <tr><td><code>/produce</code> doesn't appear</td><td>Set <code>GUILD_ID</code> for instant registration, or wait for global registration. Check the bot was invited with the <code>applications.commands</code> scope.</td></tr>
+  <tr><td>“I can’t post in this channel”</td><td>Give the bot View Channel, Send Messages and Embed Links in that channel.</td></tr></table></div>
+      </article>
+
+      <nav class="pager" aria-label="Previous and next pages">
+        <a class="prev" href="commands.html"><span>Previous</span>Commands</a>
+        <a class="next" href="customizing.html"><span>Next</span>Customizing</a>
+      </nav>
+
+      <footer class="page-footer">
+        <a href="https://github.com/rennyunaaaaaa/produce-discord-101-docs/edit/main/pages/self-hosting.html">Edit this page on GitHub</a>
+        <span>Produce Discord 101 is a fan-made game, not affiliated with Discord, Mnet or any agency.</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#requirements" class="toc-h2">Requirements</a>
+      <a href="#create-bot" class="toc-h2">1. Create the bot</a>
+      <a href="#invite" class="toc-h2">2. Invite it to your server</a>
+      <a href="#install" class="toc-h2">3. Install and configure</a>
+      <a href="#run" class="toc-h2">4. Run it</a>
+      <a href="#updating" class="toc-h2">Updating</a>
+      <a href="#troubleshooting" class="toc-h2">Troubleshooting</a>
+    </aside>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

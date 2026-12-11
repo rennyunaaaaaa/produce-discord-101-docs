@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ · Produce Discord 101</title>
+  <meta name="description" content="Common questions about Produce Discord 101:minimum players, join time, pings, duplicate names and more.">
+  <!-- Link previews (Discord, Slack, X, iMessage...). Images and URLs must be absolute. -->
+  <meta name="theme-color" content="#f0647a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Produce Discord 101 Docs">
+  <meta property="og:title" content="FAQ · Produce Discord 101">
+  <meta property="og:description" content="Common questions about Produce Discord 101:minimum players, join time, pings, duplicate names and more.">
+  <meta property="og:url" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/faq.html">
+  <meta property="og:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="762">
+  <meta property="og:image:alt" content="Produce Discord 101 logo: a pink pyramid with a crown and the Discord mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <link rel="canonical" href="https://rennyunaaaaaa.github.io/produce-discord-101-docs/faq.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="logo" href="./"><img class="logo-mark" src="logo-small.png" alt="" width="32" height="32"> Produce Discord 101 <span class="badge">Docs</span></a>
+    <nav class="top-links">
+      <a href="how-to-play.html">Play</a>
+      <a href="self-hosting.html">Self-host</a>
+      <a href="https://github.com/rennyunaaaaaa/produce-discord-101">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Documentation">
+        <div class="nav-group">
+          <div class="nav-title">Getting started</div>
+          <a href="./">Introduction</a>
+          <a href="how-to-play.html">How to play</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Gameplay</div>
+          <a href="seasons.html">How a season works</a>
+          <a href="styles-and-challenges.html">Styles and challenges</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Reference</div>
+          <a href="commands.html">Commands</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Running the bot</div>
+          <a href="self-hosting.html">Self-hosting</a>
+          <a href="customizing.html">Customizing</a>
+          <a href="faq.html" class="active" aria-current="page">FAQ</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">Running the bot</div>
+      <article>
+        <h1>FAQ</h1>
+<p class="lead">Quick answers to common questions.</p>
+
+<h2 id="playing">Playing<a class="anchor" href="#playing" aria-label="Link to this section">#</a></h2>
+<details><summary>How many people are needed to start?</summary>
+  <p>One. Idol trainees fill the cast up to 6 by default. The host can change that with <code>min_cast</code>. If nobody joins before the timer runs out, recruitment is cancelled.</p></details>
+<details><summary>How long do people have to join?</summary>
+  <p>90 seconds by default. The host can set anything from 15 seconds to 10 minutes with <code>lobby_seconds</code>, or start early with Start now.</p></details>
+<details><summary>Can players make choices during the season?</summary>
+  <p>No. Like other battle royale bots, everything after joining is random, so the game never waits for anyone.</p></details>
+<details><summary>How long does a season take?</summary>
+  <p>About 1.5 to 3 minutes after recruitment closes, depending on the cast size. A season never takes more than 30 minutes in total. See <a href="seasons.html#timing">Timing</a>.</p></details>
+<details><summary>Will the bot ping everyone every round?</summary>
+  <p>No. Names are shown in bold without mentions. Only the winner is pinged at the end.</p></details>
+<details><summary>Two people have the same display name. What happens?</summary>
+  <p>The second one gets a number added, for example <code>luna 2</code>. The same happens if a player's name matches an idol trainee's.</p></details>
+
+<h2 id="servers">Servers<a class="anchor" href="#servers" aria-label="Link to this section">#</a></h2>
+<details><summary>Can several games run at once?</summary>
+  <p>Yes, one per channel.</p></details>
+<details><summary>Who can start or cancel a game?</summary>
+  <p>Anyone can open recruitment. Only the person who opened it, or members with the Manage Server permission, can start it early or cancel it.</p></details>
+<details><summary>What happens if the bot restarts mid-season?</summary>
+  <p>Games in progress are lost. Start a new one with <code>/produce create</code>.</p></details>
+      </article>
+
+      <nav class="pager" aria-label="Previous and next pages">
+        <a class="prev" href="customizing.html"><span>Previous</span>Customizing</a>
+        <span></span>
+      </nav>
+
+      <footer class="page-footer">
+        <a href="https://github.com/rennyunaaaaaa/produce-discord-101-docs/edit/main/pages/faq.html">Edit this page on GitHub</a>
+        <span>Produce Discord 101 is a fan-made game, not affiliated with Discord, Mnet or any agency.</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#playing" class="toc-h2">Playing</a>
+      <a href="#servers" class="toc-h2">Servers</a>
+    </aside>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

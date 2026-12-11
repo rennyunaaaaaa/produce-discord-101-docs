@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styles and challenges · Produce Discord 101</title>
+  <meta name="description" content="The seven trainee styles, the seven skills, and every challenge in Produce Discord 101 with the skills it tests.">
+  <!-- Link previews (Discord, Slack, X, iMessage...). Images and URLs must be absolute. -->
+  <meta name="theme-color" content="#f0647a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Produce Discord 101 Docs">
+  <meta property="og:title" content="Styles and challenges · Produce Discord 101">
+  <meta property="og:description" content="The seven trainee styles, the seven skills, and every challenge in Produce Discord 101 with the skills it tests.">
+  <meta property="og:url" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/styles-and-challenges.html">
+  <meta property="og:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="762">
+  <meta property="og:image:alt" content="Produce Discord 101 logo: a pink pyramid with a crown and the Discord mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <link rel="canonical" href="https://rennyunaaaaaa.github.io/produce-discord-101-docs/styles-and-challenges.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="logo" href="./"><img class="logo-mark" src="logo-small.png" alt="" width="32" height="32"> Produce Discord 101 <span class="badge">Docs</span></a>
+    <nav class="top-links">
+      <a href="how-to-play.html">Play</a>
+      <a href="self-hosting.html">Self-host</a>
+      <a href="https://github.com/rennyunaaaaaa/produce-discord-101">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Documentation">
+        <div class="nav-group">
+          <div class="nav-title">Getting started</div>
+          <a href="./">Introduction</a>
+          <a href="how-to-play.html">How to play</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Gameplay</div>
+          <a href="seasons.html">How a season works</a>
+          <a href="styles-and-challenges.html" class="active" aria-current="page">Styles and challenges</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Reference</div>
+          <a href="commands.html">Commands</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Running the bot</div>
+          <a href="self-hosting.html">Self-hosting</a>
+          <a href="customizing.html">Customizing</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">Gameplay</div>
+      <article>
+        <h1>Styles and challenges</h1>
+<p class="lead">Every trainee gets a random style when they join. The style sets their skills, and each challenge tests a different mix of skills.</p>
+
+<h2 id="skills">Skills<a class="anchor" href="#skills" aria-label="Link to this section">#</a></h2>
+<p>Each trainee has seven skills on a scale of 1 to 10: <strong>Acting</strong>, <strong>Comedy</strong>, <strong>Dance</strong>, <strong>Design</strong>, <strong>Improv</strong>, <strong>Runway</strong> and <strong>Lip Sync</strong>. Runway counts in every episode, and Lip Sync decides who survives the bottom. Check yours with <code>/produce me</code>.</p>
+
+<h2 id="styles">Styles<a class="anchor" href="#styles" aria-label="Link to this section">#</a></h2>
+<p>Skills are rolled within ranges set by the style, so two trainees with the same style still differ.</p>
+<div class="table-wrap"><table>
+  <tr><th>Style</th><th>Strong at</th><th>Weaker at</th></tr>
+  <tr><td>🤡 Comedy Queen</td><td>Comedy, improv</td><td>Design, dance</td></tr>
+  <tr><td>👑 Pageant Princess</td><td>Runway, lip sync</td><td>Comedy, improv</td></tr>
+  <tr><td>💃 Dancing Diva</td><td>Dance, lip sync</td><td>Design</td></tr>
+  <tr><td>🧵 Fashion Queen</td><td>Design, runway</td><td>Acting, comedy, improv</td></tr>
+  <tr><td>🎭 Theatre Kid</td><td>Acting, dance</td><td>Design</td></tr>
+  <tr><td>🪩 Camp Queen</td><td>Comedy, improv, design</td><td>Runway, lip sync</td></tr>
+  <tr><td>⭐ All-Rounder</td><td>Solid at everything</td><td>Best at nothing</td></tr>
+</table></div>
+<p>The styles are balanced: across thousands of simulated seasons, each one wins between 8% and 12% of the time, close to an even share.</p>
+
+<h2 id="challenges">Challenges<a class="anchor" href="#challenges" aria-label="Link to this section">#</a></h2>
+<p>Episode 1 is always the Talent Show Premiere. After that, challenges rotate without repeats, and two runway-heavy challenges never come back to back. Skills in bold count the most.</p>
+<div class="table-wrap"><table>
+  <tr><th>Challenge</th><th>Skills tested</th></tr>
+  <tr><td>The Talent Show Premiere</td><td>Everything except runway, equally</td></tr>
+  <tr><td>Soap Opera Scandal, Horror Movie Parody, Telenovela Showdown</td><td><strong>Acting</strong>, comedy</td></tr>
+  <tr><td>Stand-Up Night, The Celebrity Roast</td><td><strong>Comedy</strong>, improv</td></tr>
+  <tr><td>Improv Panic Room, Talk Show Takeover</td><td><strong>Improv</strong>, comedy</td></tr>
+  <tr><td>The Impression Game</td><td><strong>Improv</strong>, <strong>comedy</strong>, acting</td></tr>
+  <tr><td>Music Video Madness, Dance Battle Royale</td><td><strong>Dance</strong>, lip sync</td></tr>
+  <tr><td>The Musical Extravaganza, Rock Opera Night</td><td><strong>Acting</strong>, <strong>dance</strong>, lip sync</td></tr>
+  <tr><td>Girl Group Showdown</td><td><strong>Dance</strong>, <strong>lip sync</strong>, acting</td></tr>
+  <tr><td>Infomercial Hustle, Branding Bonanza</td><td><strong>Comedy</strong>, improv, acting</td></tr>
+  <tr><td>Unconventional Materials, Thrift Shop Couture, Dollar Store Design ¹</td><td><strong>Design</strong>, runway</td></tr>
+  <tr><td>The Triple-Look Ball ¹</td><td><strong>Design</strong>, <strong>runway</strong></td></tr>
+  <tr><td>Makeover Mayhem ¹</td><td><strong>Design</strong>, runway, comedy</td></tr>
+</table></div>
+<p>¹ Runway-heavy: the runway counts for half of the episode score instead of 30%.</p>
+      </article>
+
+      <nav class="pager" aria-label="Previous and next pages">
+        <a class="prev" href="seasons.html"><span>Previous</span>How a season works</a>
+        <a class="next" href="commands.html"><span>Next</span>Commands</a>
+      </nav>
+
+      <footer class="page-footer">
+        <a href="https://github.com/rennyunaaaaaa/produce-discord-101-docs/edit/main/pages/styles-and-challenges.html">Edit this page on GitHub</a>
+        <span>Produce Discord 101 is a fan-made game, not affiliated with Discord, Mnet or any agency.</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#skills" class="toc-h2">Skills</a>
+      <a href="#styles" class="toc-h2">Styles</a>
+      <a href="#challenges" class="toc-h2">Challenges</a>
+    </aside>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

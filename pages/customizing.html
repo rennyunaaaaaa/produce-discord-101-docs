@@ -1,0 +1,59 @@
+<!-- title: Customizing | description: Change Produce Discord 101's text, songs, idols, host lines and timing, and test your changes with the offline simulator. -->
+<p class="lead">All of the show's text lives in one file and all of its tuning in another, so you can make the bot your own without touching the game logic.</p>
+
+<h2 id="files">Where things live</h2>
+<div class="table-wrap"><table>
+  <tr><th>File</th><th>Contents</th></tr>
+  <tr><td><code>src/content.js</code></td><td>Show name, host, styles and their skill ranges, challenges, runway themes, songs, idol names, host lines, backstage drama, judging and verdict lines</td></tr>
+  <tr><td><code>src/config.js</code></td><td>Timings, recruitment length, cast sizes, number of finalists, episode cap, the 30-minute budget</td></tr>
+</table></div>
+<p>Restart the bot after editing either file.</p>
+
+<h2 id="text">Changing text</h2>
+<p>In <code>src/content.js</code>, lines that mention trainees use placeholders. <code>{q}</code> is the trainee being described; <code>{a}</code> and <code>{b}</code> are the two trainees in a backstage moment.</p>
+<pre><code>const BACKSTAGE = [
+  '{a} started a group chat without {b}. {b} found out.',
+  '{a} “accidentally” stood in front of {b} in every single camera shot.',
+];</code></pre>
+<p>The lists you're most likely to edit:</p>
+<div class="table-wrap"><table>
+  <tr><th>List</th><th>What it is</th></tr>
+  <tr><td><code>SHOW</code>, <code>HOST</code></td><td>The show's name and the host's name</td></tr>
+  <tr><td><code>HOST_QUIPS</code></td><td>What the host says when each episode starts</td></tr>
+  <tr><td><code>BACKSTAGE</code></td><td>Backstage drama between two trainees</td></tr>
+  <tr><td><code>VERDICT</code></td><td>Lines for staying, leaving the program, and double saves</td></tr>
+  <tr><td><code>PERF_LINES</code>, <code>RUNWAY_LINES</code></td><td>Judges' comments, grouped from best (<code>slay</code>) to worst (<code>flop</code>)</td></tr>
+  <tr><td><code>RUNWAYS</code></td><td>Runway themes</td></tr>
+</table></div>
+
+<h2 id="songs">Adding songs</h2>
+<p>Add a line to <code>SONGS</code> as <code>'Title | Artist'</code>. The artist is optional. Each song plays once per season before any repeats.</p>
+<pre><code>'Supernova | aespa',
+'Kiss N Tell | aespa',
+'Magnetic | ILLIT',</code></pre>
+
+<h2 id="idols">Adding idols</h2>
+<p>Idol trainees come from <code>NPC_NAMES</code>. Add a name to the list. Each name should appear only once.</p>
+<pre><code>// MEOVV
+'Narin', 'Gawon', 'Sooin', 'Ella', 'Anna',</code></pre>
+
+<h2 id="timing">Timing and sizes</h2>
+<p>Settings in <code>src/config.js</code>. Times are in milliseconds.</p>
+<div class="table-wrap"><table>
+  <tr><th>Setting</th><th class="num">Default</th><th>Description</th></tr>
+  <tr><td><code>LOBBY_MS</code></td><td class="num">90,000</td><td>Default recruitment length</td></tr>
+  <tr><td><code>LOBBY_MIN_MS</code>, <code>LOBBY_MAX_MS</code></td><td class="num">15,000 / 600,000</td><td>Allowed range for <code>lobby_seconds</code></td></tr>
+  <tr><td><code>MAX_CAST</code></td><td class="num">100</td><td>Most players per game</td></tr>
+  <tr><td><code>DEFAULT_FILL</code></td><td class="num">6</td><td>Default <code>min_cast</code></td></tr>
+  <tr><td><code>FINALISTS</code></td><td class="num">3</td><td>Trainees in the finale</td></tr>
+  <tr><td><code>MAX_EPISODES</code></td><td class="num">10</td><td>Most episodes before the finale</td></tr>
+  <tr><td><code>T.results</code></td><td class="num">7,000</td><td>Pause between an episode's results and its lip syncs</td></tr>
+  <tr><td><code>T.episodeGap</code></td><td class="num">8,000</td><td>Pause between episodes</td></tr>
+  <tr><td><code>GAME_BUDGET_MS</code></td><td class="num">1,800,000</td><td>Hard limit for a whole season (30 minutes)</td></tr>
+</table></div>
+<div class="callout tip"><div class="callout-title">Tip</div>To give people more time to read each episode, raise <code>T.results</code> and <code>T.episodeGap</code>. The 30-minute limit still holds: the bot adjusts eliminations to fit.</div>
+
+<h2 id="simulator">Testing with the simulator</h2>
+<p>After changing anything, run the offline simulator. It plays many seasons in a few seconds without connecting to Discord.</p>
+<pre><code>npm run simulate</code></pre>
+<p>It reports the longest season for 1 to 100 players, how often each style wins, and prints one full sample season so you can read your new text in context. Use <code>npm run simulate -- --quiet</code> for the reports only.</p>

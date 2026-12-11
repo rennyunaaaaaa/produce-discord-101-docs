@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a season works · Produce Discord 101</title>
+  <meta name="description" content="Recruitment, episodes, lip syncs, placements, the finale and how Produce Discord 101 keeps every season under 30 minutes.">
+  <!-- Link previews (Discord, Slack, X, iMessage...). Images and URLs must be absolute. -->
+  <meta name="theme-color" content="#f0647a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Produce Discord 101 Docs">
+  <meta property="og:title" content="How a season works · Produce Discord 101">
+  <meta property="og:description" content="Recruitment, episodes, lip syncs, placements, the finale and how Produce Discord 101 keeps every season under 30 minutes.">
+  <meta property="og:url" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/seasons.html">
+  <meta property="og:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="762">
+  <meta property="og:image:alt" content="Produce Discord 101 logo: a pink pyramid with a crown and the Discord mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <link rel="canonical" href="https://rennyunaaaaaa.github.io/produce-discord-101-docs/seasons.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="logo" href="./"><img class="logo-mark" src="logo-small.png" alt="" width="32" height="32"> Produce Discord 101 <span class="badge">Docs</span></a>
+    <nav class="top-links">
+      <a href="how-to-play.html">Play</a>
+      <a href="self-hosting.html">Self-host</a>
+      <a href="https://github.com/rennyunaaaaaa/produce-discord-101">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Documentation">
+        <div class="nav-group">
+          <div class="nav-title">Getting started</div>
+          <a href="./">Introduction</a>
+          <a href="how-to-play.html">How to play</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Gameplay</div>
+          <a href="seasons.html" class="active" aria-current="page">How a season works</a>
+          <a href="styles-and-challenges.html">Styles and challenges</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Reference</div>
+          <a href="commands.html">Commands</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Running the bot</div>
+          <a href="self-hosting.html">Self-hosting</a>
+          <a href="customizing.html">Customizing</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">Gameplay</div>
+      <article>
+        <h1>How a season works</h1>
+<p class="lead">A season runs entirely on its own: recruitment, up to 10 episodes, then a finale. This page explains each part and how results are decided.</p>
+
+<h2 id="recruitment">Recruitment<a class="anchor" href="#recruitment" aria-label="Link to this section">#</a></h2>
+<p><code>/produce create</code> posts the recruitment message. It stays open for 90 seconds by default (15 seconds to 10 minutes, set with <code>lobby_seconds</code>). Up to 100 people can join. The host or a server manager can start early with <strong>Start now</strong>.</p>
+<p>When the season starts, idol trainees fill the cast up to the minimum size (6 by default, set with <code>min_cast</code>). Then the bot introduces every trainee, grouped by style.</p>
+
+<h2 id="episodes">Episodes<a class="anchor" href="#episodes" aria-label="Link to this section">#</a></h2>
+<p>Each episode posts two messages, a few seconds apart.</p>
+<h3 id="results">1. Challenge and results<a class="anchor" href="#results" aria-label="Link to this section">#</a></h3>
+<ul>
+  <li>Jo Kwon opens the episode.</li>
+  <li>A <a href="styles-and-challenges.html#challenges">challenge</a> and a runway theme are revealed. In design challenges the runway counts for half the score.</li>
+  <li>The judges name the challenge winner, the best runway look, the highs, the safes, the lows, and who is up for elimination.</li>
+</ul>
+<p>Scores come from each trainee's <a href="styles-and-challenges.html#skills">skills</a>, plus luck.</p>
+
+<h3 id="lip-syncs">2. Lip syncs<a class="anchor" href="#lip-syncs" aria-label="Link to this section">#</a></h3>
+<p>The trainees up for elimination pair off and lip sync to a K-pop song. The loser of each pair leaves the program. In big casts, several lip syncs happen in the same episode.</p>
+<p>Each trainee uses a random move. The <strong>Lip Sync</strong> skill matters most, but the move adds risk:</p>
+<div class="table-wrap"><table>
+  <tr><th>Move</th><th>Effect</th></tr>
+  <tr><td>💥 Death Drop</td><td>High risk: stuns the crowd or lands with a thud.</td></tr>
+  <tr><td>🥀 Feel Every Lyric</td><td>Steady and emotional. Rarely a disaster.</td></tr>
+  <tr><td>✨ Costume Reveal</td><td>A big boost the first time. Used again, the crowd has seen that trick before.</td></tr>
+</table></div>
+<p>Once per season, when both trainees in a lip sync are outstanding, both may stay. This only happens when the schedule has room for it.</p>
+
+<h3 id="strategies">Hidden strategies<a class="anchor" href="#strategies" aria-label="Link to this section">#</a></h3>
+<p>Behind the scenes, every trainee secretly plays it safe, goes big, or rehearses all night each episode. Going big swings between a win and the bottom. Rehearsing gives a boost now but leaves the trainee tired for the next challenge. That's why strong trainees still flop sometimes.</p>
+
+<h2 id="finale">The finale<a class="anchor" href="#finale" aria-label="Link to this section">#</a></h2>
+<p>The top 3 each perform a final solo stage. Their whole track record counts toward this score, so consistent trainees have an edge. The best two then lip sync for the #1 spot. The winner is pinged and the full track record is posted.</p>
+
+<h2 id="placements">Placements<a class="anchor" href="#placements" aria-label="Link to this section">#</a></h2>
+<p>Every trainee gets one placement per episode. Together they make up the track record table shown at the end.</p>
+<div class="table-wrap"><table>
+  <tr><th>Tag</th><th>Meaning</th></tr>
+  <tr><td><span class="tag t-win">WIN</span></td><td>Won the challenge.</td></tr>
+  <tr><td><span class="tag t-high">HIGH</span></td><td>Among the best, but didn't win.</td></tr>
+  <tr><td><span class="tag t-safe">SAFE</span></td><td>Middle of the pack.</td></tr>
+  <tr><td><span class="tag t-low">LOW</span></td><td>Safe, just barely.</td></tr>
+  <tr><td><span class="tag t-btm">BTM</span></td><td>Lip synced and survived.</td></tr>
+  <tr><td><span class="tag t-elim">ELIM</span></td><td>Lost the lip sync and left the program.</td></tr>
+  <tr><td><span class="tag t-winner">WINNER</span></td><td>Debuted as #1. The other finalists get <code>RUNNER-UP</code> and <code>3RD</code>.</td></tr>
+</table></div>
+<p>In the final table, trainees are ranked by how far they got. For large casts, the table shows the top 16.</p>
+
+<h2 id="timing">Timing<a class="anchor" href="#timing" aria-label="Link to this section">#</a></h2>
+<p>A season always ends within 30 minutes, including recruitment. In practice it's much shorter:</p>
+<div class="table-wrap"><table>
+  <tr><th>Players</th><th class="num">Show after recruitment</th><th class="num">With a 10-minute recruitment</th></tr>
+  <tr><td>1 to 5 (idols fill to 6)</td><td class="num">about 1.5 min</td><td class="num">about 11.5 min</td></tr>
+  <tr><td>12 to 100</td><td class="num">about 3 min</td><td class="num">about 13 min</td></tr>
+</table></div>
+<p>Measured with the offline simulator, assuming slow Discord responses.</p>
+<p>There are never more than 10 episodes. When there are more trainees than episodes, the cast shrinks by the same proportion each episode, for example <strong>100 → 70 → 49 → 35 → 24 → 17 → 12 → 8 → 6 → 4 → 3</strong>. Big cuts come early, and the last episodes have single eliminations.</p>
+<div class="callout"><div class="callout-title">Note</div>The 30-minute limit is enforced. If a season ever runs slow, the bot cuts more trainees per episode. As a last resort, Jo Kwon fast-forwards straight to the finale.</div>
+      </article>
+
+      <nav class="pager" aria-label="Previous and next pages">
+        <a class="prev" href="how-to-play.html"><span>Previous</span>How to play</a>
+        <a class="next" href="styles-and-challenges.html"><span>Next</span>Styles and challenges</a>
+      </nav>
+
+      <footer class="page-footer">
+        <a href="https://github.com/rennyunaaaaaa/produce-discord-101-docs/edit/main/pages/seasons.html">Edit this page on GitHub</a>
+        <span>Produce Discord 101 is a fan-made game, not affiliated with Discord, Mnet or any agency.</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#recruitment" class="toc-h2">Recruitment</a>
+      <a href="#episodes" class="toc-h2">Episodes</a>
+      <a href="#results" class="toc-h3">1. Challenge and results</a>
+      <a href="#lip-syncs" class="toc-h3">2. Lip syncs</a>
+      <a href="#strategies" class="toc-h3">Hidden strategies</a>
+      <a href="#finale" class="toc-h2">The finale</a>
+      <a href="#placements" class="toc-h2">Placements</a>
+      <a href="#timing" class="toc-h2">Timing</a>
+    </aside>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

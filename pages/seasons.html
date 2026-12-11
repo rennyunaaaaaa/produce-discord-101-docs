@@ -1,0 +1,58 @@
+<!-- title: How a season works | description: Recruitment, episodes, lip syncs, placements, the finale and how Produce Discord 101 keeps every season under 30 minutes. -->
+<p class="lead">A season runs entirely on its own: recruitment, up to 10 episodes, then a finale. This page explains each part and how results are decided.</p>
+
+<h2 id="recruitment">Recruitment</h2>
+<p><code>/produce create</code> posts the recruitment message. It stays open for 90 seconds by default (15 seconds to 10 minutes, set with <code>lobby_seconds</code>). Up to 100 people can join. The host or a server manager can start early with <strong>Start now</strong>.</p>
+<p>When the season starts, idol trainees fill the cast up to the minimum size (6 by default, set with <code>min_cast</code>). Then the bot introduces every trainee, grouped by style.</p>
+
+<h2 id="episodes">Episodes</h2>
+<p>Each episode posts two messages, a few seconds apart.</p>
+<h3 id="results">1. Challenge and results</h3>
+<ul>
+  <li>Jo Kwon opens the episode.</li>
+  <li>A <a href="styles-and-challenges.html#challenges">challenge</a> and a runway theme are revealed. In design challenges the runway counts for half the score.</li>
+  <li>The judges name the challenge winner, the best runway look, the highs, the safes, the lows, and who is up for elimination.</li>
+</ul>
+<p>Scores come from each trainee's <a href="styles-and-challenges.html#skills">skills</a>, plus luck.</p>
+
+<h3 id="lip-syncs">2. Lip syncs</h3>
+<p>The trainees up for elimination pair off and lip sync to a K-pop song. The loser of each pair leaves the program. In big casts, several lip syncs happen in the same episode.</p>
+<p>Each trainee uses a random move. The <strong>Lip Sync</strong> skill matters most, but the move adds risk:</p>
+<div class="table-wrap"><table>
+  <tr><th>Move</th><th>Effect</th></tr>
+  <tr><td>💥 Death Drop</td><td>High risk: stuns the crowd or lands with a thud.</td></tr>
+  <tr><td>🥀 Feel Every Lyric</td><td>Steady and emotional. Rarely a disaster.</td></tr>
+  <tr><td>✨ Costume Reveal</td><td>A big boost the first time. Used again, the crowd has seen that trick before.</td></tr>
+</table></div>
+<p>Once per season, when both trainees in a lip sync are outstanding, both may stay. This only happens when the schedule has room for it.</p>
+
+<h3 id="strategies">Hidden strategies</h3>
+<p>Behind the scenes, every trainee secretly plays it safe, goes big, or rehearses all night each episode. Going big swings between a win and the bottom. Rehearsing gives a boost now but leaves the trainee tired for the next challenge. That's why strong trainees still flop sometimes.</p>
+
+<h2 id="finale">The finale</h2>
+<p>The top 3 each perform a final solo stage. Their whole track record counts toward this score, so consistent trainees have an edge. The best two then lip sync for the #1 spot. The winner is pinged and the full track record is posted.</p>
+
+<h2 id="placements">Placements</h2>
+<p>Every trainee gets one placement per episode. Together they make up the track record table shown at the end.</p>
+<div class="table-wrap"><table>
+  <tr><th>Tag</th><th>Meaning</th></tr>
+  <tr><td><span class="tag t-win">WIN</span></td><td>Won the challenge.</td></tr>
+  <tr><td><span class="tag t-high">HIGH</span></td><td>Among the best, but didn't win.</td></tr>
+  <tr><td><span class="tag t-safe">SAFE</span></td><td>Middle of the pack.</td></tr>
+  <tr><td><span class="tag t-low">LOW</span></td><td>Safe, just barely.</td></tr>
+  <tr><td><span class="tag t-btm">BTM</span></td><td>Lip synced and survived.</td></tr>
+  <tr><td><span class="tag t-elim">ELIM</span></td><td>Lost the lip sync and left the program.</td></tr>
+  <tr><td><span class="tag t-winner">WINNER</span></td><td>Debuted as #1. The other finalists get <code>RUNNER-UP</code> and <code>3RD</code>.</td></tr>
+</table></div>
+<p>In the final table, trainees are ranked by how far they got. For large casts, the table shows the top 16.</p>
+
+<h2 id="timing">Timing</h2>
+<p>A season always ends within 30 minutes, including recruitment. In practice it's much shorter:</p>
+<div class="table-wrap"><table>
+  <tr><th>Players</th><th class="num">Show after recruitment</th><th class="num">With a 10-minute recruitment</th></tr>
+  <tr><td>1 to 5 (idols fill to 6)</td><td class="num">about 1.5 min</td><td class="num">about 11.5 min</td></tr>
+  <tr><td>12 to 100</td><td class="num">about 3 min</td><td class="num">about 13 min</td></tr>
+</table></div>
+<p>Measured with the offline simulator, assuming slow Discord responses.</p>
+<p>There are never more than 10 episodes. When there are more trainees than episodes, the cast shrinks by the same proportion each episode, for example <strong>100 → 70 → 49 → 35 → 24 → 17 → 12 → 8 → 6 → 4 → 3</strong>. Big cuts come early, and the last episodes have single eliminations.</p>
+<div class="callout"><div class="callout-title">Note</div>The 30-minute limit is enforced. If a season ever runs slow, the bot cuts more trainees per episode. As a last resort, Jo Kwon fast-forwards straight to the finale.</div>
