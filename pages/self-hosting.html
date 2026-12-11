@@ -1,11 +1,13 @@
-<!-- title: Self-hosting | description: Run your own copy of the Produce Discord 101 bot: create a Discord application, invite it, configure your token and start it. -->
-<p class="lead">Run your own copy of the bot on your computer or a server. Setup takes about ten minutes.</p>
+<!-- title: Self-hosting | description: How to run a copy of the Produce Discord 101 bot. The source code is private: you need access from the owner. -->
+<p class="lead">Run a copy of the bot on your computer or a server. Setup takes about ten minutes once you have access to the code.</p>
+
+<div class="callout warn"><div class="callout-title">The source code is private</div><p>The bot's repository isn't public, so you can't clone it without permission. To get access, contact the owner, <a href="https://github.com/rennyunaaaaaa">@rennyunaaaaaa</a> on GitHub, and ask to be added as a collaborator. Without access, the steps from <a href="#install">Install and configure</a> onward won't work.</p></div>
 
 <h2 id="requirements">Requirements</h2>
 <ul>
   <li><a href="https://nodejs.org">Node.js</a> 20.12 or newer</li>
   <li>A Discord account with permission to add bots to your server</li>
-  <li>Access to the <a href="https://github.com/rennyunaaaaaa/produce-discord-101">bot repository</a></li>
+  <li>A GitHub account added as a collaborator on the private <a href="https://github.com/rennyunaaaaaa/produce-discord-101">bot repository</a></li>
 </ul>
 
 <h2 id="create-bot">1. Create the bot</h2>
@@ -25,6 +27,7 @@
 <p>Open the generated link and pick your server.</p>
 
 <h2 id="install">3. Install and configure</h2>
+<p>Clone the repository while signed in to the GitHub account that has access. Git will ask you to sign in if it hasn't already.</p>
 <pre><code>git clone https://github.com/rennyunaaaaaa/produce-discord-101.git
 cd produce-discord-101
 npm install</code></pre>

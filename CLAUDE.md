@@ -6,6 +6,10 @@ https://rennyunaaaaaa.github.io/produce-discord-101-docs/
 The bot's own source and its reference notes live in the sibling folder `../funny2`
 (repo `rennyunaaaaaa/produce-discord-101`). Facts in these pages must match the bot.
 
+**The bot's code is private** (owner's choice). Visitors can't clone it. The Self-hosting and
+Customizing pages say so and tell readers to ask @rennyunaaaaaa to be added as a collaborator.
+Public links (like the top bar's "GitHub") point to this docs repo, not the private bot repo.
+
 ## How the site is built
 
 - **Edit `pages/*.html`, never the generated `*.html` in the root.** Then run `node build.js`
