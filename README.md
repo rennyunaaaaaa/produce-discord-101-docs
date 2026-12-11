@@ -2,10 +2,10 @@
 
 # Produce Discord 101: documentation site
 
-The documentation site for [Produce Discord 101](https://github.com/GH_USER/produce-discord-101),
+The documentation site for [Produce Discord 101](https://github.com/rennyunaaaaaa/produce-discord-101),
 an idol survival battle royale bot for Discord.
 
 It's a static page (`index.html` + `style.css`) served by GitHub Pages from the `main` branch.
 No build step: edit the HTML and push.
 
-Live site: https://GH_USER.github.io/produce-discord-101-docs/
+Live site: https://rennyunaaaaaa.github.io/produce-discord-101-docs/
