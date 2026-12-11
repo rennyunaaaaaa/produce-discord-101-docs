@@ -91,10 +91,10 @@
 <div class="table-wrap"><table>
   <tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr>
   <tr><td><code>lobby_seconds</code></td><td>15 to 600</td><td>90</td><td>How long recruitment stays open before the season starts automatically.</td></tr>
-  <tr><td><code>min_cast</code></td><td>4 to 24</td><td>6</td><td>If fewer people join, idol trainees fill the cast up to this size.</td></tr>
+  <tr><td><code>min_players</code></td><td>2 to 50</td><td>2</td><td>How many players must join for the season to start. If fewer join before the timer runs out, recruitment is cancelled.</td></tr>
 </table></div>
-<pre><code>/produce create lobby_seconds:120 min_cast:8</code></pre>
-<p>If nobody joins before the timer runs out, recruitment is cancelled.</p>
+<pre><code>/produce create lobby_seconds:120 min_players:8</code></pre>
+<p>The host can press Start now once enough players have joined.</p>
 
 <h2 id="join">/produce join<a class="anchor" href="#join" aria-label="Link to this section">#</a></h2>
 <p>Joins the recruitment in this channel, the same as pressing <strong>💄 Join</strong>. Your Discord <code>@username</code> becomes your trainee name (not your server nickname or display name).</p>

@@ -3,7 +3,7 @@
 
 <h2 id="recruitment">Recruitment</h2>
 <p><code>/produce create</code> posts the recruitment message. It stays open for 90 seconds by default (15 seconds to 10 minutes, set with <code>lobby_seconds</code>). Up to 100 people can join. The host or a server manager can start early with <strong>Start now</strong>.</p>
-<p>When the season starts, idol trainees fill the cast up to the minimum size (6 by default, set with <code>min_cast</code>). Then the bot introduces every trainee, grouped by style.</p>
+<p>The season starts once recruitment closes with at least 2 players (or the host's <code>min_players</code>). Otherwise recruitment is cancelled. Then the bot introduces every trainee, grouped by style. Every trainee is a real player.</p>
 
 <h2 id="episodes">Episodes</h2>
 <p>Each episode posts two messages, a few seconds apart.</p>
@@ -31,7 +31,7 @@
 
 <h2 id="finale">The finale</h2>
 <p>The top 3 each perform a final solo stage. Their whole track record counts toward this score, so consistent trainees have an edge. The best two then lip sync for the #1 spot. The winner is pinged and the full track record is posted.</p>
-<p><strong>A player always wins.</strong> Idol trainees are only there to fill the cast. Players can eliminate each other, and an idol can send a player home while more than one player is left, but an idol never eliminates the last player and never debuts as #1.</p>
+<p><strong>The staff.</strong> Idols from recent girl groups never compete. Each episode has a guest judge, who praises the winner or reads someone in the bottom, and a mentor who fits the challenge: a choreographer for dance numbers, a stylist for design challenges, or a vocal or acting coach. The finale has a panel of three judges.</p>
 
 <h2 id="placements">Placements</h2>
 <p>Every trainee gets one placement per episode. Together they make up the track record table shown at the end.</p>
@@ -51,7 +51,8 @@
 <p>A season always ends within 30 minutes, including recruitment. In practice it's much shorter:</p>
 <div class="table-wrap"><table>
   <tr><th>Players</th><th class="num">Show after recruitment</th><th class="num">With a 10-minute recruitment</th></tr>
-  <tr><td>1 to 5 (idols fill to 6)</td><td class="num">about 1.5 min</td><td class="num">about 11.5 min</td></tr>
+  <tr><td>2 or 3 (straight to the finale)</td><td class="num">about 20 sec</td><td class="num">about 10.5 min</td></tr>
+  <tr><td>4 to 11</td><td class="num">about 1 to 2.5 min</td><td class="num">about 11 to 12.5 min</td></tr>
   <tr><td>12 to 100</td><td class="num">about 3 min</td><td class="num">about 13 min</td></tr>
 </table></div>
 <p>Measured with the offline simulator, assuming slow Discord responses.</p>
