@@ -5,14 +5,13 @@
 <div class="table-wrap"><table>
   <tr><th>Command</th><th>Description</th><th>Who can use it</th></tr>
   <tr><td><a href="#create"><code>/produce create</code></a></td><td>Open trainee recruitment in this channel</td><td>Anyone</td></tr>
-  <tr><td><a href="#join"><code>/produce join</code></a></td><td>Join the current recruitment</td><td>Anyone</td></tr>
-  <tr><td><a href="#leave"><code>/produce leave</code></a></td><td>Leave before the season starts</td><td>Players</td></tr>
   <tr><td><a href="#start"><code>/produce start</code></a></td><td>Start the season now</td><td>Host, server managers</td></tr>
   <tr><td><a href="#cancel"><code>/produce cancel</code></a></td><td>Stop the game in this channel</td><td>Host, server managers</td></tr>
-  <tr><td><a href="#me"><code>/produce me</code></a></td><td>Show your trainee's style, skills and record</td><td>Players</td></tr>
-  <tr><td><a href="#record"><code>/produce record</code></a></td><td>Show the track record so far</td><td>Anyone</td></tr>
+  <tr><td><a href="#me"><code>/produce me</code></a></td><td>DM you your career stats, plus your current trainee</td><td>Anyone</td></tr>
+  <tr><td><a href="#record"><code>/produce record</code></a></td><td>DM you this season's track record</td><td>Anyone</td></tr>
   <tr><td><a href="#help"><code>/help</code></a> or <code>/produce help</code></td><td>Show a short how-to with links to these docs</td><td>Anyone</td></tr>
 </table></div>
+<p>Joining and leaving use the <strong>💄 Join</strong> button, not a command. See <a href="#join">Joining and leaving</a>.</p>
 <p>The <strong>host</strong> is whoever ran <code>/produce create</code>. <strong>Server managers</strong> are members with the <strong>Manage Server</strong> permission. Replies to commands are only visible to you; game messages are posted for everyone.</p>
 
 <h2 id="create">/produce create</h2>
@@ -25,23 +24,34 @@
 <pre><code>/produce create lobby_seconds:120 min_players:8</code></pre>
 <p>The host can press Start now once enough players have joined.</p>
 
-<h2 id="join">/produce join</h2>
-<p>Joins the recruitment in this channel, the same as pressing <strong>💄 Join</strong>. Your Discord <code>@username</code> becomes your trainee name (not your server nickname or display name).</p>
-
-<h2 id="leave">/produce leave</h2>
-<p>Leaves the recruitment, the same as pressing <strong>Leave</strong>. Not available once the season has started.</p>
+<h2 id="join">Joining and leaving</h2>
+<p>There's no command for this: use the <strong>💄 Join</strong> button on the recruitment post. Your Discord <code>@username</code> becomes your trainee name (not your server nickname or display name), and the bot confirms in a message only you can see.</p>
+<p>Press <strong>💄 Join</strong> again to see that you've already joined. That hidden message has two buttons: <strong>👋 Leave season</strong> takes you out of the cast, and <strong>Close</strong> just dismisses the message. Leaving only works before the season starts.</p>
 
 <h2 id="start">/produce start</h2>
-<p>Starts the season without waiting for the timer, the same as pressing <strong>🎬 Start now</strong>. At least one person must have joined.</p>
+<p>Starts the season without waiting for the timer, the same as pressing <strong>🎬 Start now</strong>. At least 2 players (or the host's <code>min_players</code>) must have joined.</p>
 
 <h2 id="cancel">/produce cancel</h2>
 <p>Stops the game in this channel at any point, during recruitment or mid-season. The bot posts a message saying who cancelled it.</p>
 
 <h2 id="me">/produce me</h2>
-<p>Shows your trainee's style, a bar for each of the seven skills, and your placements so far.</p>
+<p>Sends you a DM with your career stats from every season you've finished, on any server. It works anytime, even when no game is running. If you're in the season running in that channel, the DM also shows your trainee's style, a bar for each of the seven skills, and your placements so far.</p>
+<div class="table-wrap"><table>
+  <tr><th>Stat</th><th>What it counts</th></tr>
+  <tr><td>Wins</td><td>Seasons you debuted as #1, out of seasons played, with your win rate</td></tr>
+  <tr><td>Win streak</td><td>Seasons won in a row right now, and your best streak ever</td></tr>
+  <tr><td>Highest placement</td><td>Your best finish, with the cast size (for example #2 of 30)</td></tr>
+  <tr><td>Finales reached</td><td>Seasons you made the finale, and how many times you were runner-up</td></tr>
+  <tr><td>Average placement</td><td>Where you usually finish, as a share of the cast (top 25% means you usually beat three quarters of it)</td></tr>
+  <tr><td>Challenge wins, highs, lows</td><td>Your WIN, HIGH and LOW placements across all episodes</td></tr>
+  <tr><td>Lip syncs</td><td>Lip syncs won and lost, including the lip sync for the #1 spot</td></tr>
+  <tr><td>Trainees outlasted</td><td>Everyone who finished below you, added up over all your seasons</td></tr>
+  <tr><td>First and last season</td><td>When you first and most recently played</td></tr>
+</table></div>
+<p>Only seasons that reach a winner count. Cancelled seasons don't. If your DMs are closed, the bot shows the same thing in a reply only you can see.</p>
 
 <h2 id="record">/produce record</h2>
-<p>Shows the track record table for the season so far. Available once the first episode has aired.</p>
+<p>Sends you a DM with the track record table for the season so far. Available once the first episode has aired. If your DMs are closed, it shows in a reply only you can see.</p>
 
 <h2 id="help">/help</h2>
 <p>Shows a short summary of how the game works and the main commands, with buttons that open this documentation: <strong>📖 Documentation</strong>, <strong>🎮 How to play</strong> and <strong>⌨️ Commands</strong>. <code>/produce help</code> gives the same reply. Only you can see it.</p>

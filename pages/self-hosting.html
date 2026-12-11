@@ -5,7 +5,7 @@
 
 <h2 id="requirements">Requirements</h2>
 <ul>
-  <li><a href="https://nodejs.org">Node.js</a> 20.12 or newer</li>
+  <li><a href="https://nodejs.org">Node.js</a> 22.13 or newer (for the built-in SQLite database)</li>
   <li>A Discord account with permission to add bots to your server</li>
   <li>A GitHub account added as a collaborator on the private <a href="https://github.com/rennyunaaaaaa/produce-discord-101">bot repository</a></li>
 </ul>
@@ -38,6 +38,7 @@ GUILD_ID=your-server-id</code></pre>
   <tr><th>Variable</th><th>Required</th><th>Description</th></tr>
   <tr><td><code>DISCORD_TOKEN</code></td><td>Yes</td><td>The bot token from step 1.</td></tr>
   <tr><td><code>GUILD_ID</code></td><td>No</td><td>Your server's ID. Registers <code>/produce</code> in that server instantly. Leave it empty to register the command in every server the bot is in, which can take a while to appear.</td></tr>
+  <tr><td><code>STATS_DB</code></td><td>No</td><td>Where to keep the career stats database. Defaults to <code>data/stats.db</code> in the project folder.</td></tr>
 </table></div>
 <div class="callout warn"><div class="callout-title">Keep your token secret</div>Anyone with the token can control your bot. Don't share it or put it in a public repository. If it leaks, reset it in the Developer Portal.</div>
 
@@ -52,11 +53,11 @@ Registered /produce and /help in guild My Server</code></pre>
 <pre><code>git pull
 npm install
 npm start</code></pre>
-<p>Games in progress are lost when the bot restarts.</p>
+<p>Games in progress are lost when the bot restarts. Career stats are kept in <code>data/stats.db</code> (a SQLite file), so they survive restarts and updates. Back that file up, and keep it when you move the bot to another machine. It isn't committed to Git.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <div class="table-wrap"><table>
   <tr><th>Problem</th><th>Fix</th></tr>
-  <tr><td><code>Missing DISCORD_TOKEN</code> on startup</td><td>Create <code>.env</code> in the project folder with your token. If <code>.env</code> is already there, your Node.js is too old to read it: update to 20.12 or newer.</td></tr>
+  <tr><td><code>Missing DISCORD_TOKEN</code> on startup</td><td>Create <code>.env</code> in the project folder with your token. If <code>.env</code> is already there, your Node.js is too old to read it: update to 22.13 or newer.</td></tr>
   <tr><td><code>/produce</code> doesn't appear</td><td>Set <code>GUILD_ID</code> for instant registration, or wait for global registration. Check the bot was invited with the <code>applications.commands</code> scope.</td></tr>
   <tr><td>“I can’t post in this channel”</td><td>Give the bot View Channel, Send Messages and Embed Links in that channel.</td></tr></table></div>

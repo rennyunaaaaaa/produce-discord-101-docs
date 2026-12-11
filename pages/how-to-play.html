@@ -4,16 +4,16 @@
 <h2 id="joining">Joining a game</h2>
 <ol class="steps">
   <li><strong>Wait for recruitment</strong> Someone in the server runs <code>/produce create</code>. The bot posts a recruitment message with a countdown.</li>
-  <li><strong>Press Join</strong> Press <strong>💄 Join</strong>, or type <code>/produce join</code>. Your Discord <code>@username</code> becomes your trainee name, and the bot tells you privately which style you got.</li>
+  <li><strong>Press Join</strong> Press <strong>💄 Join</strong>. Your Discord <code>@username</code> becomes your trainee name, and the bot tells you privately which style you got.</li>
   <li><strong>Watch the season</strong> Recruitment closes after 90 seconds by default, or earlier if the host presses <strong>Start now</strong>. Episodes then post every few seconds until the finale.</li>
 </ol>
-<div class="callout tip"><div class="callout-title">Tip</div>Changed your mind? Press <strong>Leave</strong> before the season starts. Once it starts, you're in until the end.</div>
+<div class="callout tip"><div class="callout-title">Tip</div>Changed your mind? Press <strong>💄 Join</strong> again. The bot privately shows that you've already joined, with a <strong>👋 Leave season</strong> button and a <strong>Close</strong> button. You can leave until the season starts; after that, you're in until the end.</div>
 
 <h2 id="what-you-see">What you'll see</h2>
 <p>These previews show what each message looks like in Discord. Names and results are random in a real game.</p>
 
 <h3 id="preview-recruitment">Recruitment</h3>
-<div class="discord" role="img" aria-label="Preview of the recruitment message with Join, Leave and Start now buttons">
+<div class="discord" role="img" aria-label="Preview of the recruitment message with Join and Start now buttons">
   <div class="msg-head"><div class="avatar">👑</div><span class="name">Produce Discord 101</span><span class="app">APP</span><span class="time">Today at 21:04</span></div>
   <div class="embed pink">
     <div class="e-title">✨ Produce Discord 101: trainee recruitment! ✨</div>
@@ -21,7 +21,7 @@
     <b>Cast: 3</b><br><b>luna</b>, <b>biscuit</b> and <b>nightowl</b><br><br>
     ⏳ Season starts in 54 seconds (or when the host presses Start).
   </div>
-  <div class="buttons"><span class="btn green">💄 Join</span><span class="btn grey">Leave</span><span class="btn blue">🎬 Start now (host)</span></div>
+  <div class="buttons"><span class="btn green">💄 Join</span><span class="btn blue">🎬 Start now (host)</span></div>
 </div>
 
 <h3 id="preview-episode">An episode</h3>
@@ -74,8 +74,9 @@
 <p>The bot then posts the full track record. See <a href="seasons.html#placements">Placements</a> for what each tag means.</p>
 
 <h2 id="checking-in">Checking on your trainee</h2>
-<p>These replies are only visible to you:</p>
+<p>These are sent to your DMs, so they don't clutter the channel:</p>
 <ul>
-  <li><code>/produce me</code> shows your style, your seven skill bars and your record so far.</li>
-  <li><code>/produce record</code> shows the track record table for the whole cast so far.</li>
+  <li><code>/produce me</code> sends your career stats (wins, win streak, highest placement and more) and, during a season, your style, your seven skill bars and your record so far.</li>
+  <li><code>/produce record</code> sends the track record table for the whole cast so far.</li>
 </ul>
+<p>Every season you finish counts toward your career stats. See <a href="commands.html#me">/produce me</a> for the full list.</p>
