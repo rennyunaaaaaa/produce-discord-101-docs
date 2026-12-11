@@ -76,7 +76,7 @@
 <h2 id="files">Where things live<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap"><table>
   <tr><th>File</th><th>Contents</th></tr>
-  <tr><td><code>src/content.js</code></td><td>Show name, host, styles and their skill ranges, challenges, runway themes, songs, idol names, host lines, backstage drama, judging and verdict lines</td></tr>
+  <tr><td><code>src/content.js</code></td><td>Show name, host, styles and their skill ranges, challenges, runway themes, songs, idol staff names and roles, host lines, judge critiques, mentor lines, backstage drama, judging and verdict lines</td></tr>
   <tr><td><code>src/config.js</code></td><td>Timings, recruitment length, cast sizes, number of finalists, episode cap, the 30-minute budget</td></tr>
 </table></div>
 <p>Restart the bot after editing either file.</p>
@@ -105,9 +105,10 @@
 'Magnetic | ILLIT',</code></pre>
 
 <h2 id="idols">Adding idols<a class="anchor" href="#idols" aria-label="Link to this section">#</a></h2>
-<p>Idol trainees come from <code>NPC_NAMES</code>. Add a name to the list. Each name should appear only once.</p>
+<p>Idols never compete. They're the show's staff: every episode has a guest judge and a mentor, and the finale has a panel of three judges. Their names come from <code>IDOLS</code>. Add a name to the list. Each name should appear only once.</p>
 <pre><code>// MEOVV
 'Narin', 'Gawon', 'Sooin', 'Ella', 'Anna',</code></pre>
+<p>The roles are in <code>STAFF</code> (guest judge, vocal coach, acting coach, choreographer, stylist). Each challenge names its mentor role with <code>mentor</code>, for example dance challenges get a choreographer and design challenges get a stylist. The judges' critiques are in <code>JUDGE_LINES</code> and the rehearsal moments are in <code>MENTOR_LINES</code>.</p>
 
 <h2 id="timing">Timing and sizes<a class="anchor" href="#timing" aria-label="Link to this section">#</a></h2>
 <p>Settings in <code>src/config.js</code>. Times are in milliseconds.</p>
@@ -116,7 +117,7 @@
   <tr><td><code>LOBBY_MS</code></td><td class="num">90,000</td><td>Default recruitment length</td></tr>
   <tr><td><code>LOBBY_MIN_MS</code>, <code>LOBBY_MAX_MS</code></td><td class="num">15,000 / 600,000</td><td>Allowed range for <code>lobby_seconds</code></td></tr>
   <tr><td><code>MAX_CAST</code></td><td class="num">100</td><td>Most players per game</td></tr>
-  <tr><td><code>DEFAULT_FILL</code></td><td class="num">6</td><td>Default <code>min_cast</code></td></tr>
+  <tr><td><code>MIN_PLAYERS</code></td><td class="num">2</td><td>Default and lowest <code>min_players</code></td></tr>
   <tr><td><code>FINALISTS</code></td><td class="num">3</td><td>Trainees in the finale</td></tr>
   <tr><td><code>MAX_EPISODES</code></td><td class="num">10</td><td>Most episodes before the finale</td></tr>
   <tr><td><code>T.results</code></td><td class="num">7,000</td><td>Pause between an episode's results and its lip syncs</td></tr>
