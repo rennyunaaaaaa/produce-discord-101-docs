@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commands · Produce Discord 101</title>
+  <meta name="description" content="Every /produce command in Produce Discord 101, its options, and who can use it.">
+  <!-- Link previews (Discord, Slack, X, iMessage...). Images and URLs must be absolute. -->
+  <meta name="theme-color" content="#f0647a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Produce Discord 101 Docs">
+  <meta property="og:title" content="Commands · Produce Discord 101">
+  <meta property="og:description" content="Every /produce command in Produce Discord 101, its options, and who can use it.">
+  <meta property="og:url" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/commands.html">
+  <meta property="og:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="762">
+  <meta property="og:image:alt" content="Produce Discord 101 logo: a pink pyramid with a crown and the Discord mascot">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
+  <link rel="canonical" href="https://rennyunaaaaaa.github.io/produce-discord-101-docs/commands.html">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <a class="logo" href="./"><img class="logo-mark" src="logo-small.png" alt="" width="32" height="32"> Produce Discord 101 <span class="badge">Docs</span></a>
+    <nav class="top-links">
+      <a href="how-to-play.html">Play</a>
+      <a href="self-hosting.html">Self-host</a>
+      <a href="https://github.com/rennyunaaaaaa/produce-discord-101">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <nav aria-label="Documentation">
+        <div class="nav-group">
+          <div class="nav-title">Getting started</div>
+          <a href="./">Introduction</a>
+          <a href="how-to-play.html">How to play</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Gameplay</div>
+          <a href="seasons.html">How a season works</a>
+          <a href="styles-and-challenges.html">Styles and challenges</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Reference</div>
+          <a href="commands.html" class="active" aria-current="page">Commands</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-title">Running the bot</div>
+          <a href="self-hosting.html">Self-hosting</a>
+          <a href="customizing.html">Customizing</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <div class="breadcrumb">Reference</div>
+      <article>
+        <h1>Commands</h1>
+<p class="lead">Everything runs through one slash command, <code>/produce</code>, with a subcommand for each action. Commands only work in servers, not in DMs.</p>
+
+<h2 id="summary">Summary<a class="anchor" href="#summary" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+  <tr><th>Command</th><th>Description</th><th>Who can use it</th></tr>
+  <tr><td><a href="#create"><code>/produce create</code></a></td><td>Open trainee recruitment in this channel</td><td>Anyone</td></tr>
+  <tr><td><a href="#join"><code>/produce join</code></a></td><td>Join the current recruitment</td><td>Anyone</td></tr>
+  <tr><td><a href="#leave"><code>/produce leave</code></a></td><td>Leave before the season starts</td><td>Players</td></tr>
+  <tr><td><a href="#start"><code>/produce start</code></a></td><td>Start the season now</td><td>Host, server managers</td></tr>
+  <tr><td><a href="#cancel"><code>/produce cancel</code></a></td><td>Stop the game in this channel</td><td>Host, server managers</td></tr>
+  <tr><td><a href="#me"><code>/produce me</code></a></td><td>Show your trainee's style, skills and record</td><td>Players</td></tr>
+  <tr><td><a href="#record"><code>/produce record</code></a></td><td>Show the track record so far</td><td>Anyone</td></tr>
+  <tr><td><a href="#help"><code>/produce help</code></a></td><td>Show a short how-to</td><td>Anyone</td></tr>
+</table></div>
+<p>The <strong>host</strong> is whoever ran <code>/produce create</code>. <strong>Server managers</strong> are members with the <strong>Manage Server</strong> permission. Replies to commands are only visible to you; game messages are posted for everyone.</p>
+
+<h2 id="create">/produce create<a class="anchor" href="#create" aria-label="Link to this section">#</a></h2>
+<p>Posts a recruitment message in the current channel. Only one game can run per channel.</p>
+<div class="table-wrap"><table>
+  <tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr>
+  <tr><td><code>lobby_seconds</code></td><td>15 to 600</td><td>90</td><td>How long recruitment stays open before the season starts automatically.</td></tr>
+  <tr><td><code>min_cast</code></td><td>4 to 24</td><td>6</td><td>If fewer people join, idol trainees fill the cast up to this size.</td></tr>
+</table></div>
+<pre><code>/produce create lobby_seconds:120 min_cast:8</code></pre>
+<p>If nobody joins before the timer runs out, recruitment is cancelled.</p>
+
+<h2 id="join">/produce join<a class="anchor" href="#join" aria-label="Link to this section">#</a></h2>
+<p>Joins the recruitment in this channel, the same as pressing <strong>💄 Join</strong>. Your server display name becomes your trainee name. If the name is taken, a number is added (for example <code>luna 2</code>).</p>
+
+<h2 id="leave">/produce leave<a class="anchor" href="#leave" aria-label="Link to this section">#</a></h2>
+<p>Leaves the recruitment, the same as pressing <strong>Leave</strong>. Not available once the season has started.</p>
+
+<h2 id="start">/produce start<a class="anchor" href="#start" aria-label="Link to this section">#</a></h2>
+<p>Starts the season without waiting for the timer, the same as pressing <strong>🎬 Start now</strong>. At least one person must have joined.</p>
+
+<h2 id="cancel">/produce cancel<a class="anchor" href="#cancel" aria-label="Link to this section">#</a></h2>
+<p>Stops the game in this channel at any point, during recruitment or mid-season. The bot posts a message saying who cancelled it.</p>
+
+<h2 id="me">/produce me<a class="anchor" href="#me" aria-label="Link to this section">#</a></h2>
+<p>Shows your trainee's style, a bar for each of the seven skills, and your placements so far.</p>
+
+<h2 id="record">/produce record<a class="anchor" href="#record" aria-label="Link to this section">#</a></h2>
+<p>Shows the track record table for the season so far. Available once the first episode has aired.</p>
+
+<h2 id="help">/produce help<a class="anchor" href="#help" aria-label="Link to this section">#</a></h2>
+<p>Shows a short summary of how the game works and the main commands.</p>
+      </article>
+
+      <nav class="pager" aria-label="Previous and next pages">
+        <a class="prev" href="styles-and-challenges.html"><span>Previous</span>Styles and challenges</a>
+        <a class="next" href="self-hosting.html"><span>Next</span>Self-hosting</a>
+      </nav>
+
+      <footer class="page-footer">
+        <a href="https://github.com/rennyunaaaaaa/produce-discord-101-docs/edit/main/pages/commands.html">Edit this page on GitHub</a>
+        <span>Produce Discord 101 is a fan-made game, not affiliated with Discord, Mnet or any agency.</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#summary" class="toc-h2">Summary</a>
+      <a href="#create" class="toc-h2">/produce create</a>
+      <a href="#join" class="toc-h2">/produce join</a>
+      <a href="#leave" class="toc-h2">/produce leave</a>
+      <a href="#start" class="toc-h2">/produce start</a>
+      <a href="#cancel" class="toc-h2">/produce cancel</a>
+      <a href="#me" class="toc-h2">/produce me</a>
+      <a href="#record" class="toc-h2">/produce record</a>
+      <a href="#help" class="toc-h2">/produce help</a>
+    </aside>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

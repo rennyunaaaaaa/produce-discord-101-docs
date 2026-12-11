@@ -1,0 +1,59 @@
+<!-- title: Self-hosting | description: Run your own copy of the Produce Discord 101 bot: create a Discord application, invite it, configure your token and start it. -->
+<p class="lead">Run your own copy of the bot on your computer or a server. Setup takes about ten minutes.</p>
+
+<h2 id="requirements">Requirements</h2>
+<ul>
+  <li><a href="https://nodejs.org">Node.js</a> 20.12 or newer</li>
+  <li>A Discord account with permission to add bots to your server</li>
+  <li>Access to the <a href="https://github.com/rennyunaaaaaa/produce-discord-101">bot repository</a></li>
+</ul>
+
+<h2 id="create-bot">1. Create the bot</h2>
+<ol class="steps">
+  <li><strong>Create an application</strong> Open the <a href="https://discord.com/developers/applications">Discord Developer Portal</a> and select <strong>New Application</strong>.</li>
+  <li><strong>Copy the token</strong> Open the <strong>Bot</strong> page, select <strong>Reset Token</strong>, and copy it. You'll need it in step 3.</li>
+</ol>
+<p>No privileged gateway intents are needed, so you can leave them all off.</p>
+
+<h2 id="invite">2. Invite it to your server</h2>
+<p>On the <strong>OAuth2</strong> page, open the URL generator and select:</p>
+<div class="table-wrap"><table>
+  <tr><th>Setting</th><th>Value</th></tr>
+  <tr><td>Scopes</td><td><code>bot</code>, <code>applications.commands</code></td></tr>
+  <tr><td>Bot permissions</td><td>View Channels, Send Messages, Embed Links, Read Message History</td></tr>
+</table></div>
+<p>Open the generated link and pick your server.</p>
+
+<h2 id="install">3. Install and configure</h2>
+<pre><code>git clone https://github.com/rennyunaaaaaa/produce-discord-101.git
+cd produce-discord-101
+npm install</code></pre>
+<p>Create a file called <code>.env</code> in the project folder (copy <code>.env.example</code> to start) and fill it in:</p>
+<pre><code>DISCORD_TOKEN=your-bot-token
+GUILD_ID=your-server-id</code></pre>
+<div class="table-wrap"><table>
+  <tr><th>Variable</th><th>Required</th><th>Description</th></tr>
+  <tr><td><code>DISCORD_TOKEN</code></td><td>Yes</td><td>The bot token from step 1.</td></tr>
+  <tr><td><code>GUILD_ID</code></td><td>No</td><td>Your server's ID. Registers <code>/produce</code> in that server instantly. Leave it empty to register the command in every server the bot is in, which can take a while to appear.</td></tr>
+</table></div>
+<div class="callout warn"><div class="callout-title">Keep your token secret</div>Anyone with the token can control your bot. Don't share it or put it in a public repository. If it leaks, reset it in the Developer Portal.</div>
+
+<h2 id="run">4. Run it</h2>
+<pre><code>npm start</code></pre>
+<p>You should see:</p>
+<pre><code>Logged in as Produce Discord 101#1234
+Registered /produce in guild My Server</code></pre>
+<p>Try <code>/produce create</code> in any channel the bot can post in. The bot only runs while this process is running, so for a bot that's always online, run it on a server or a hosting service.</p>
+
+<h2 id="updating">Updating</h2>
+<pre><code>git pull
+npm install
+npm start</code></pre>
+<p>Games in progress are lost when the bot restarts.</p>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table-wrap"><table>
+  <tr><th>Problem</th><th>Fix</th></tr>
+  <tr><td><code>Missing DISCORD_TOKEN</code> on startup</td><td>Create <code>.env</code> in the project folder with your token. If <code>.env</code> is already there, your Node.js is too old to read it: update to 20.12 or newer.</td></tr>
+  <tr><td><code>/produce</code> doesn't appear</td><td>Set <code>GUILD_ID</code> for instant registration, or wait for global registration. Check the bot was invited with the <code>applications.commands</code> scope.</td></tr>
+  <tr><td>“I can’t post in this channel”</td><td>Give the bot View Channel, Send Messages and Embed Links in that channel.</td></tr></table></div>
