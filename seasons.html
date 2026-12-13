@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How a season works · Produce Discord 101</title>
-  <meta name="description" content="Recruitment, episodes, lip syncs, placements, the finale and how Produce Discord 101 keeps every season under 30 minutes.">
+  <meta name="description" content="Recruitment, episodes, fan votes, survival battles, the debut finale and how Produce Discord 101 keeps every season under 30 minutes.">
   <!-- Link previews (Discord, Slack, X, iMessage...). Images and URLs must be absolute. -->
   <meta name="theme-color" content="#f0647a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Produce Discord 101 Docs">
   <meta property="og:title" content="How a season works · Produce Discord 101">
-  <meta property="og:description" content="Recruitment, episodes, lip syncs, placements, the finale and how Produce Discord 101 keeps every season under 30 minutes.">
+  <meta property="og:description" content="Recruitment, episodes, fan votes, survival battles, the debut finale and how Produce Discord 101 keeps every season under 30 minutes.">
   <meta property="og:url" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/seasons.html">
   <meta property="og:image" content="https://rennyunaaaaaa.github.io/produce-discord-101-docs/banner.png">
   <meta property="og:image:width" content="1200">
@@ -50,7 +50,7 @@
         <div class="nav-group">
           <div class="nav-title">Gameplay</div>
           <a href="seasons.html" class="active" aria-current="page">How a season works</a>
-          <a href="styles-and-challenges.html">Styles and challenges</a>
+          <a href="styles-and-challenges.html">Positions and evaluations</a>
         </div>
         <div class="nav-group">
           <div class="nav-title">Reference</div>
@@ -70,70 +70,72 @@
       <div class="breadcrumb">Gameplay</div>
       <article>
         <h1>How a season works</h1>
-<p class="lead">A season runs entirely on its own: recruitment, up to 10 episodes, then a finale. This page explains each part and how results are decided.</p>
+<p class="lead">A season runs entirely on its own: recruitment, up to 10 episodes, then a debut finale. This page explains each part and how results are decided.</p>
 
 <h2 id="recruitment">Recruitment<a class="anchor" href="#recruitment" aria-label="Link to this section">#</a></h2>
-<p><code>/produce create</code> posts the recruitment message. It stays open for 90 seconds by default (15 seconds to 10 minutes, set with <code>lobby_seconds</code>). Up to 100 people can join. The host or a server manager can start early with <strong>Start now</strong>.</p>
-<p>The season starts once recruitment closes with at least 2 players (or the host's <code>min_players</code>). Otherwise recruitment is cancelled. Then the bot introduces every trainee, grouped by style. Every trainee is a real player.</p>
+<p><code>/produce create</code> posts the recruitment message. It stays open for 5 minutes by default (15 seconds to 10 minutes, set with <code>lobby_seconds</code>). Up to 100 people can join. The host or a server manager can start early with <strong>Start now</strong>.</p>
+<p>The season starts once recruitment closes with at least 2 players (or the host's <code>min_players</code>). Otherwise recruitment is cancelled. The bot then introduces every trainee, grouped by <a href="styles-and-challenges.html#styles">position</a>.</p>
 
 <h2 id="episodes">Episodes<a class="anchor" href="#episodes" aria-label="Link to this section">#</a></h2>
-<p>Each episode posts two messages, a few seconds apart.</p>
-<h3 id="results">1. Challenge and results<a class="anchor" href="#results" aria-label="Link to this section">#</a></h3>
-<ul>
-  <li>Jo Kwon opens the episode.</li>
-  <li>A <a href="styles-and-challenges.html#challenges">challenge</a> and a runway theme are revealed. In design challenges the runway counts for half the score.</li>
-  <li>The judges name the challenge winner, the best runway look, the highs, the safes, the lows, and who is up for elimination.</li>
-</ul>
-<p>Scores come from each trainee's <a href="styles-and-challenges.html#skills">skills</a>, plus luck.</p>
+<p>Each episode posts five messages, 15 seconds apart. The next episode starts 20 seconds after the last one.</p>
+<h3 id="results">1. The evaluation<a class="anchor" href="#results" aria-label="Link to this section">#</a></h3>
+<p>Kim Jaejoong opens the episode. The bot reveals the <a href="styles-and-challenges.html#challenges">evaluation</a>, its song or photo concept, the guest judge and the trainer. Then come the performances or, in a team evaluation, the teams and how each one did.</p>
 
-<h3 id="lip-syncs">2. Lip syncs<a class="anchor" href="#lip-syncs" aria-label="Link to this section">#</a></h3>
-<p>The trainees up for elimination pair off and lip sync to a K-pop song. The loser of each pair leaves the program. In big casts, several lip syncs happen in the same episode.</p>
-<p>Each trainee uses a random move. The <strong>Lip Sync</strong> skill matters most, but the move adds risk:</p>
+<h3 id="ranking">2. The results<a class="anchor" href="#ranking" aria-label="Link to this section">#</a></h3>
+<p>The judges name the episode's #1, then show the ranking or, in the Level Test and Re-Evaluation, the A to F grades. Next come the fan vote's top and bottom trainees, a judge's comment, and who is <strong>up for elimination</strong>.</p>
+<p><strong>Fan votes.</strong> Every trainee has a popularity with the national producers. It starts random and drifts with their results. A trainee's rank is the judges' score plus the fan votes, so a fan favorite can survive a bad stage and a strong performer with no fans can still end up at the bottom.</p>
+
+<h3 id="lip-syncs">3. Survival battles<a class="anchor" href="#lip-syncs" aria-label="Link to this section">#</a></h3>
+<p>The trainees up for elimination pair off and perform the same K-pop song. The judges score each stage, the fans vote, and the bot shows both as percentages. The loser of each pair is eliminated. When the fans overturn the judges, the bot says so. Big casts have several battles in the same episode.</p>
+<p>Each trainee goes for a random move. The <strong>Live Stage</strong> skill matters most, but the move adds risk:</p>
 <div class="table-wrap"><table>
   <tr><th>Move</th><th>Effect</th></tr>
-  <tr><td>💥 Death Drop</td><td>High risk: stuns the crowd or lands with a thud.</td></tr>
-  <tr><td>🥀 Feel Every Lyric</td><td>Steady and emotional. Rarely a disaster.</td></tr>
-  <tr><td>✨ Costume Reveal</td><td>A big boost the first time. Used again, the crowd has seen that trick before.</td></tr>
+  <tr><td>🎶 Killing Part High Note</td><td>High risk: stuns the room or cracks.</td></tr>
+  <tr><td>🧚 Ending Fairy</td><td>Steady. Rarely a disaster.</td></tr>
+  <tr><td>✨ Signature Move</td><td>A big boost the first time. Used again, everyone has seen it before.</td></tr>
 </table></div>
-<p>Once per season, when both trainees in a lip sync are outstanding, both may stay. This only happens when the schedule has room for it.</p>
+<p>Once per season, when both trainees in a battle are outstanding, both may stay. This only happens when the schedule has room for it.</p>
+
+<h3 id="tea">4. Backstage tea<a class="anchor" href="#tea" aria-label="Link to this section">#</a></h3>
+<p>The cameras catch what the trainees say about each other in the dorms. It's pure shade and doesn't affect scores.</p>
+
+<h3 id="eliminated">5. Eliminated<a class="anchor" href="#eliminated" aria-label="Link to this section">#</a></h3>
+<p>The trainees who lost their battles say goodbye to the national producers.</p>
 
 <h3 id="strategies">Hidden strategies<a class="anchor" href="#strategies" aria-label="Link to this section">#</a></h3>
-<p>Behind the scenes, every trainee secretly plays it safe, goes big, or rehearses all night each episode. Going big swings between a win and the bottom. Rehearsing gives a boost now but leaves the trainee tired for the next challenge. That's why strong trainees still flop sometimes.</p>
+<p>Behind the scenes, each trainee secretly picks a strategy every episode: play it safe, go for the center, or practice until dawn. Going for the center swings between first place and the bottom. Practicing until dawn gives a boost now but leaves the trainee exhausted for the next episode. That's why strong trainees still flop sometimes.</p>
 
-<h2 id="finale">The finale<a class="anchor" href="#finale" aria-label="Link to this section">#</a></h2>
-<p>The top 3 each perform a final solo stage. Their whole track record counts toward this score, so consistent trainees have an edge. The best two then lip sync for the #1 spot. The winner is pinged and the full track record is posted.</p>
-<p><strong>The staff.</strong> Idols from recent girl groups never compete. Each episode has a guest judge, who praises the winner or reads someone in the bottom, and a mentor who fits the challenge: a choreographer for dance numbers, a stylist for design challenges, or a vocal or acting coach. The finale has a panel of three judges.</p>
+<h2 id="finale">The debut finale<a class="anchor" href="#finale" aria-label="Link to this section">#</a></h2>
+<p>The top 3 each perform one last stage. Their whole season counts toward this score, along with the fan votes, so consistent fan favorites have an edge. The best two then face off in the battle for #1. The finale is five messages:</p>
+<ol>
+  <li>The last stages, judged by a panel of three idols</li>
+  <li>The battle for #1</li>
+  <li>The winner, on their own, pinged as “your #1 trainee, debuting at the center”</li>
+  <li>The final ranking, from #2 to #10</li>
+  <li>The final leaderboard</li>
+</ol>
+<p><strong>The staff.</strong> Idols from girl groups and boy groups, from the third generation to now, never compete. Each episode has a guest judge, who praises the #1 or reads someone at the bottom, and a trainer who fits the evaluation: a vocal, dance or acting trainer. The finale has a panel of three judges.</p>
 
-<h2 id="placements">Placements<a class="anchor" href="#placements" aria-label="Link to this section">#</a></h2>
-<p>Every trainee gets one placement per episode. Together they make up the track record table shown at the end.</p>
-<div class="table-wrap"><table>
-  <tr><th>Tag</th><th>Meaning</th></tr>
-  <tr><td><span class="tag t-win">WIN</span></td><td>Won the challenge.</td></tr>
-  <tr><td><span class="tag t-high">HIGH</span></td><td>Among the best, but didn't win.</td></tr>
-  <tr><td><span class="tag t-safe">SAFE</span></td><td>Middle of the pack.</td></tr>
-  <tr><td><span class="tag t-low">LOW</span></td><td>Safe, just barely.</td></tr>
-  <tr><td><span class="tag t-btm">BTM</span></td><td>Lip synced and survived.</td></tr>
-  <tr><td><span class="tag t-elim">ELIM</span></td><td>Lost the lip sync and left the program.</td></tr>
-  <tr><td><span class="tag t-winner">WINNER</span></td><td>Debuted as #1. The other finalists get <code>RUNNER-UP</code> and <code>3RD</code>.</td></tr>
-</table></div>
-<p>In the final table, trainees are ranked by how far they got. For large casts, the table shows the top 16.</p>
+<h2 id="placements">The leaderboard<a class="anchor" href="#placements" aria-label="Link to this section">#</a></h2>
+<p>The leaderboard ranks every trainee by how far they got, with 🥇🥈🥉 for the top three. It shows the rank and username only, up to 30 trainees, and says how many more there were. During the season, <code>/produce record</code> sends it with eliminated trainees struck through.</p>
+<p>Behind the scenes, each trainee also gets one placement per episode (#1, top ranks, safe, near the bottom, survived a battle, or eliminated). Your record so far appears in <code>/produce me</code>, and the placements add up in your career stats.</p>
 
 <h2 id="timing">Timing<a class="anchor" href="#timing" aria-label="Link to this section">#</a></h2>
-<p>A season always ends within 30 minutes, including recruitment. In practice it's much shorter:</p>
+<p>A season always ends within 30 minutes, including recruitment. Measured with the offline simulator, assuming slow Discord responses:</p>
 <div class="table-wrap"><table>
-  <tr><th>Players</th><th class="num">Show after recruitment</th><th class="num">With a 10-minute recruitment</th></tr>
-  <tr><td>2 or 3 (straight to the finale)</td><td class="num">about 20 sec</td><td class="num">about 10.5 min</td></tr>
-  <tr><td>4 to 11</td><td class="num">about 1 to 2.5 min</td><td class="num">about 11 to 12.5 min</td></tr>
-  <tr><td>12 to 100</td><td class="num">about 3 min</td><td class="num">about 13 min</td></tr>
+  <tr><th>Players</th><th class="num">Show after recruitment</th><th class="num">With the default 5-minute recruitment</th></tr>
+  <tr><td>2 or 3 (straight to the finale)</td><td class="num">about 1.5 min</td><td class="num">about 6.5 min</td></tr>
+  <tr><td>5</td><td class="num">about 4 min</td><td class="num">about 9 min</td></tr>
+  <tr><td>12 to 100</td><td class="num">about 15 min</td><td class="num">about 20 min</td></tr>
 </table></div>
-<p>Measured with the offline simulator, assuming slow Discord responses.</p>
-<p>There are never more than 10 episodes. When there are more trainees than episodes, the cast shrinks by the same proportion each episode, for example <strong>100 → 70 → 49 → 35 → 24 → 17 → 12 → 8 → 6 → 4 → 3</strong>. Big cuts come early, and the last episodes have single eliminations.</p>
-<div class="callout"><div class="callout-title">Note</div>The 30-minute limit is enforced. If a season ever runs slow, the bot cuts more trainees per episode. As a last resort, Jo Kwon fast-forwards straight to the finale.</div>
+<p>Even with the longest recruitment (10 minutes), the longest season is about 25 minutes.</p>
+<p>There are never more than 10 episodes. When there are more trainees than episodes, the cast shrinks by the same proportion each episode. Big cuts come early, and the last episodes have single eliminations.</p>
+<div class="callout"><div class="callout-title">Note</div>The 30-minute limit is enforced. If a season ever runs slow, the bot cuts more trainees per episode. As a last resort, Kim Jaejoong fast-forwards straight to the finale.</div>
       </article>
 
       <nav class="pager" aria-label="Previous and next pages">
         <a class="prev" href="how-to-play.html"><span>Previous</span>How to play</a>
-        <a class="next" href="styles-and-challenges.html"><span>Next</span>Styles and challenges</a>
+        <a class="next" href="styles-and-challenges.html"><span>Next</span>Positions and evaluations</a>
       </nav>
 
       <footer class="page-footer">
@@ -146,11 +148,14 @@
       <div class="toc-title">On this page</div>
       <a href="#recruitment" class="toc-h2">Recruitment</a>
       <a href="#episodes" class="toc-h2">Episodes</a>
-      <a href="#results" class="toc-h3">1. Challenge and results</a>
-      <a href="#lip-syncs" class="toc-h3">2. Lip syncs</a>
+      <a href="#results" class="toc-h3">1. The evaluation</a>
+      <a href="#ranking" class="toc-h3">2. The results</a>
+      <a href="#lip-syncs" class="toc-h3">3. Survival battles</a>
+      <a href="#tea" class="toc-h3">4. Backstage tea</a>
+      <a href="#eliminated" class="toc-h3">5. Eliminated</a>
       <a href="#strategies" class="toc-h3">Hidden strategies</a>
-      <a href="#finale" class="toc-h2">The finale</a>
-      <a href="#placements" class="toc-h2">Placements</a>
+      <a href="#finale" class="toc-h2">The debut finale</a>
+      <a href="#placements" class="toc-h2">The leaderboard</a>
       <a href="#timing" class="toc-h2">Timing</a>
     </aside>
   </div>

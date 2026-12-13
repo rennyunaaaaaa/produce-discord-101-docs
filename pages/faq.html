@@ -1,25 +1,27 @@
-<!-- title: FAQ | description: Common questions about Produce Discord 101: minimum players, join time, pings, idol staff and more. -->
+<!-- title: FAQ | description: Common questions about Produce Discord 101: minimum players, join time, fan votes, pings, idol staff and more. -->
 <p class="lead">Quick answers to common questions.</p>
 
 <h2 id="playing">Playing</h2>
 <details><summary>How many people are needed to start?</summary>
   <p>Two. The host can ask for more with <code>min_players</code>. If not enough people join before the timer runs out, recruitment is cancelled.</p></details>
 <details><summary>How long do people have to join?</summary>
-  <p>90 seconds by default. The host can set anything from 15 seconds to 10 minutes with <code>lobby_seconds</code>, or start early with Start now.</p></details>
+  <p>5 minutes by default. The host can set anything from 15 seconds to 10 minutes with <code>lobby_seconds</code>, or start early with Start now.</p></details>
 <details><summary>Can players make choices during the season?</summary>
-  <p>No. Like other battle royale bots, everything after joining is random, so the game never waits for anyone.</p></details>
+  <p>No. Like other battle royale bots, everything after joining is random, so the game never waits for anyone. That includes the fan votes, which are simulated.</p></details>
+<details><summary>How do fan votes work?</summary>
+  <p>Every trainee has a popularity with the national producers that drifts with their results. The ranking and every survival battle combine the judges' score with the fan votes, so the fans can save a trainee the judges wanted gone. See <a href="seasons.html#ranking">The results</a>.</p></details>
 <details><summary>How long does a season take?</summary>
-  <p>About 20 seconds to 3 minutes after recruitment closes, depending on the cast size. A season never takes more than 30 minutes in total. See <a href="seasons.html#timing">Timing</a>.</p></details>
+  <p>About 1.5 to 15 minutes after recruitment closes, depending on the cast size. A season never takes more than 30 minutes in total. See <a href="seasons.html#timing">Timing</a>.</p></details>
 <details><summary>Will the bot ping everyone every round?</summary>
   <p>No. Names are shown in bold without mentions. Only the winner is pinged at the end.</p></details>
 <details><summary>Which name does my trainee use?</summary>
   <p>Your unique Discord <code>@username</code>, not your server nickname or display name. It's shown exactly as written, underscores and dots included.</p></details>
 <details><summary>Are my wins saved?</summary>
-  <p>Yes. Every season that reaches a winner is saved to your career stats: wins, win streak, highest placement, finales, lip syncs and more. Use <code>/produce me</code> to get them in your DMs. Cancelled seasons don't count.</p></details>
+  <p>Yes. Every season that reaches a winner is saved to your career stats: wins, win streak, highest placement, finales, survival battles and more. Use <code>/produce me</code> to get them in your DMs. Cancelled seasons don't count.</p></details>
 <details><summary>Why did the bot DM me?</summary>
   <p><code>/produce me</code> and <code>/produce record</code> answer by DM. If your DMs are closed, the bot shows the same thing in a reply only you can see instead.</p></details>
 <details><summary>Do idols compete?</summary>
-  <p>No. Every trainee is a real player, so a player always wins. Idols from recent girl groups appear as the show's staff: guest judges, choreographers, stylists and coaches.</p></details>
+  <p>No. Idols from girl groups and boy groups appear as the show's staff: guest judges and vocal, dance and acting trainers. For testing, the bot can add idol NPCs to the cast, but an NPC can never win, and those seasons aren't saved to anyone's stats.</p></details>
 
 <h2 id="servers">Servers</h2>
 <details><summary>Can several games run at once?</summary>

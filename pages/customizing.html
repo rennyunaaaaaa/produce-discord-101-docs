@@ -1,61 +1,69 @@
 <!-- title: Customizing | description: Change Produce Discord 101's text, songs, idols, host lines and timing, and test your changes with the offline simulator. -->
-<p class="lead">All of the show's text lives in one file and all of its tuning in another, so you can make the bot your own without touching the game logic.</p>
+<p class="lead">All of the show's text lives in JSON files and all of its tuning in one config file, so you can make the bot your own without touching the game logic.</p>
 <div class="callout"><div class="callout-title">Note</div>Customizing means editing the bot's code, which is private. See <a href="self-hosting.html">Self-hosting</a> for how to get access.</div>
 
 <h2 id="files">Where things live</h2>
+<p>The text is in <code>src/text/</code>, one file per kind:</p>
 <div class="table-wrap"><table>
   <tr><th>File</th><th>Contents</th></tr>
-  <tr><td><code>src/content.js</code></td><td>Show name, host, styles and their skill ranges, challenges, runway themes, songs, idol staff names and roles, host lines, judge critiques, mentor lines, backstage drama, judging and verdict lines</td></tr>
-  <tr><td><code>src/config.js</code></td><td>Timings, recruitment length, cast sizes, number of finalists, episode cap, the 30-minute budget</td></tr>
+  <tr><td><code>show.json</code></td><td>The show's name, the host, and the host's lines when each episode starts</td></tr>
+  <tr><td><code>trainees.json</code></td><td>Skills, their labels, and the positions with their skill ranges</td></tr>
+  <tr><td><code>evaluations.json</code></td><td>Evaluations, the theme song, photo concepts, team names and grades</td></tr>
+  <tr><td><code>songs.json</code></td><td>The songs used in stages and survival battles</td></tr>
+  <tr><td><code>performance.json</code></td><td>Hidden strategies, survival battle moves, and the judges' performance comments</td></tr>
+  <tr><td><code>drama.json</code></td><td>Backstage tea, trainer lines and judge lines</td></tr>
+  <tr><td><code>staff.json</code></td><td>The idol staff names and their roles</td></tr>
+  <tr><td><code>messages.json</code></td><td>Every message the bot posts, and the <code>/help</code> text</td></tr>
 </table></div>
-<p>Restart the bot after editing either file.</p>
+<p>Timings, cast sizes and limits are in <code>src/config.js</code>. Restart the bot after editing any of these files.</p>
+<div class="callout warn"><div class="callout-title">Positions decide balance</div>Changing the skill ranges in <code>trainees.json</code> changes how often each position wins. Run the <a href="#simulator">simulator</a> afterwards and check that each one still wins about 8% to 12% of the time.</div>
 
 <h2 id="text">Changing text</h2>
-<p>In <code>src/content.js</code>, lines that mention trainees use placeholders. <code>{q}</code> is the trainee being described; <code>{a}</code> and <code>{b}</code> are the two trainees in a backstage moment.</p>
-<pre><code>const BACKSTAGE = [
-  '{a} started a group chat without {b}. {b} found out.',
-  '{a} “accidentally” stood in front of {b} in every single camera shot.',
-];</code></pre>
-<p>The lists you're most likely to edit:</p>
-<div class="table-wrap"><table>
-  <tr><th>List</th><th>What it is</th></tr>
-  <tr><td><code>SHOW</code>, <code>HOST</code></td><td>The show's name and the host's name</td></tr>
-  <tr><td><code>HOST_QUIPS</code></td><td>What the host says when each episode starts</td></tr>
-  <tr><td><code>BACKSTAGE</code></td><td>Backstage drama between two trainees</td></tr>
-  <tr><td><code>VERDICT</code></td><td>Lines for staying, leaving the program, and double saves</td></tr>
-  <tr><td><code>PERF_LINES</code>, <code>RUNWAY_LINES</code></td><td>Judges' comments, grouped from best (<code>slay</code>) to worst (<code>flop</code>)</td></tr>
-  <tr><td><code>RUNWAYS</code></td><td>Runway themes</td></tr>
-</table></div>
+<p>Lines that mention trainees use placeholders. <code>{q}</code> is the trainee being described. <code>{a}</code> and <code>{b}</code> are the two trainees in a backstage moment. The host and show name are <code>{host}</code> and <code>{show}</code>.</p>
+<pre><code>"backstage": [
+  "{a} started a dorm group chat without {b}. {b} found out.",
+  "{a} said {b}'s singing sounded like a dying whale."
+]</code></pre>
+<p>Keep each file valid JSON: strings in double quotes, commas between items, none after the last one.</p>
 
 <h2 id="songs">Adding songs</h2>
-<p>Add a line to <code>SONGS</code> as <code>'Title | Artist'</code>. The artist is optional. Each song plays once per season before any repeats.</p>
-<pre><code>'Supernova | aespa',
-'Kiss N Tell | aespa',
-'Magnetic | ILLIT',</code></pre>
+<p>Add a line to <code>songs.json</code> as <code>"Title | Artist"</code>. The artist is optional. Lines starting with <code>---</code> are section labels and are skipped. Each song plays once per season before any repeats.</p>
+<pre><code>"Supernova | aespa",
+"Kiss N Tell | aespa",
+"Magnetic | ILLIT",</code></pre>
 
 <h2 id="idols">Adding idols</h2>
-<p>Idols never compete. They're the show's staff: every episode has a guest judge and a mentor, and the finale has a panel of three judges. Their names come from <code>IDOLS</code>. Add a name to the list. Each name should appear only once.</p>
-<pre><code>// MEOVV
-'Narin', 'Gawon', 'Sooin', 'Ella', 'Anna',</code></pre>
-<p>The roles are in <code>STAFF</code> (guest judge, vocal coach, acting coach, choreographer, stylist). Each challenge names its mentor role with <code>mentor</code>, for example dance challenges get a choreographer and design challenges get a stylist. The judges' critiques are in <code>JUDGE_LINES</code> and the rehearsal moments are in <code>MENTOR_LINES</code>.</p>
+<p>Idols never compete. They're the show's staff: every episode has a guest judge and a trainer, and the finale has a panel of three judges. Their names are in <code>staff.json</code>. Add a name to the list. Lines starting with <code>---</code> are section labels and are skipped. If a name appears twice, the repeat is ignored.</p>
+<pre><code>"--- girl groups ---",
+"Wonyoung", "Yujin",
+"Narin", "Gawon", "Sooin",</code></pre>
+<p>The roles are guest judge, vocal trainer, dance trainer and acting trainer. Each evaluation names its trainer with <code>mentor</code>. For example, dance evaluations get a dance trainer.</p>
 
 <h2 id="timing">Timing and sizes</h2>
 <p>Settings in <code>src/config.js</code>. Times are in milliseconds.</p>
 <div class="table-wrap"><table>
   <tr><th>Setting</th><th class="num">Default</th><th>Description</th></tr>
-  <tr><td><code>LOBBY_MS</code></td><td class="num">90,000</td><td>Default recruitment length</td></tr>
+  <tr><td><code>LOBBY_MS</code></td><td class="num">300,000</td><td>Default recruitment length (5 minutes)</td></tr>
   <tr><td><code>LOBBY_MIN_MS</code>, <code>LOBBY_MAX_MS</code></td><td class="num">15,000 / 600,000</td><td>Allowed range for <code>lobby_seconds</code></td></tr>
   <tr><td><code>MAX_CAST</code></td><td class="num">100</td><td>Most players per game</td></tr>
   <tr><td><code>MIN_PLAYERS</code></td><td class="num">2</td><td>Default and lowest <code>min_players</code></td></tr>
-  <tr><td><code>FINALISTS</code></td><td class="num">3</td><td>Trainees in the finale</td></tr>
+  <tr><td><code>FINALISTS</code></td><td class="num">3</td><td>Trainees in the debut finale</td></tr>
+  <tr><td><code>RANKING_SIZE</code></td><td class="num">10</td><td>How many trainees the final ranking reveals</td></tr>
   <tr><td><code>MAX_EPISODES</code></td><td class="num">10</td><td>Most episodes before the finale</td></tr>
-  <tr><td><code>T.results</code></td><td class="num">7,000</td><td>Pause between an episode's results and its lip syncs</td></tr>
-  <tr><td><code>T.episodeGap</code></td><td class="num">8,000</td><td>Pause between episodes</td></tr>
+  <tr><td><code>T.intro</code>, <code>T.results</code>, <code>T.lipsync</code>, <code>T.tea</code></td><td class="num">15,000</td><td>Pauses between an episode's messages</td></tr>
+  <tr><td><code>T.elimination</code></td><td class="num">20,000</td><td>Pause between episodes</td></tr>
+  <tr><td><code>T.finaleBeat</code></td><td class="num">15,000</td><td>Pause between the finale's messages</td></tr>
+  <tr><td><code>FAN_WEIGHT</code></td><td class="num">1.0</td><td>How much fan votes count next to the judges' score</td></tr>
+  <tr><td><code>TEAM_WIN_BONUS</code></td><td class="num">1.5</td><td>Bonus for every member of the winning team</td></tr>
+  <tr><td><code>TRACK_RECORD_ROWS</code></td><td class="num">30</td><td>Most trainees shown on the leaderboard</td></tr>
   <tr><td><code>GAME_BUDGET_MS</code></td><td class="num">1,800,000</td><td>Hard limit for a whole season (30 minutes)</td></tr>
 </table></div>
-<div class="callout tip"><div class="callout-title">Tip</div>To give people more time to read each episode, raise <code>T.results</code> and <code>T.episodeGap</code>. The 30-minute limit still holds: the bot adjusts eliminations to fit.</div>
+<div class="callout tip"><div class="callout-title">Tip</div>If you change the pauses, also update <code>EPISODE_EST_MS</code> and <code>FINALE_EST_MS</code>, which the planner uses to fit a season into 30 minutes. Then run the simulator to check the worst case.</div>
+
+<h2 id="npcs">Testing with NPCs</h2>
+<p>To test with only a few people, set <code>TEST_NPCS</code> to add that many idol NPCs to every cast. With <code>NPC_SWAP_ON_JOIN</code> on, each player who joins replaces one NPC, so the cast size stays the same. An NPC can never win: the bot always keeps a real player in the running, and a season needs at least one real player to start. Seasons with NPCs aren't saved to career stats. Set <code>TEST_NPCS</code> to 0 to turn NPCs off.</p>
 
 <h2 id="simulator">Testing with the simulator</h2>
 <p>After changing anything, run the offline simulator. It plays many seasons in a few seconds without connecting to Discord.</p>
 <pre><code>npm run simulate</code></pre>
-<p>It reports the longest season for 1 to 100 players, how often each style wins, and prints one full sample season so you can read your new text in context. Use <code>npm run simulate -- --quiet</code> for the reports only.</p>
+<p>It reports the longest season for 2 to 100 players, how often each position wins, and prints one full sample season so you can read your new text in context. Use <code>npm run simulate -- --quiet</code> for the reports only.</p>
