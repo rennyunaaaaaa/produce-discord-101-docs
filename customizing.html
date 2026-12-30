@@ -80,9 +80,9 @@
   <tr><td><code>show.json</code></td><td>The show's name, the host, and the host's lines when each episode starts</td></tr>
   <tr><td><code>trainees.json</code></td><td>Skills, their labels, and the positions with their skill ranges</td></tr>
   <tr><td><code>evaluations.json</code></td><td>Evaluations, the theme song, photo concepts, team names and grades</td></tr>
-  <tr><td><code>songs.json</code></td><td>The songs used in stages and survival battles</td></tr>
-  <tr><td><code>performance.json</code></td><td>Hidden strategies, survival battle moves, and the judges' performance comments</td></tr>
-  <tr><td><code>drama.json</code></td><td>Backstage tea, trainer lines and judge lines</td></tr>
+  <tr><td><code>songs.json</code></td><td>The songs used in stages and survival stages</td></tr>
+  <tr><td><code>performance.json</code></td><td>Hidden strategies, survival stage moves, and the trainers' performance comments</td></tr>
+  <tr><td><code>drama.json</code></td><td>Behind-the-scenes drama (<code>backstage</code>), trainer lines and special trainer lines</td></tr>
   <tr><td><code>staff.json</code></td><td>The idol staff names and their roles</td></tr>
   <tr><td><code>messages.json</code></td><td>Every message the bot posts, and the <code>/help</code> text</td></tr>
 </table></div>
@@ -104,11 +104,11 @@
 "Magnetic | ILLIT",</code></pre>
 
 <h2 id="idols">Adding idols<a class="anchor" href="#idols" aria-label="Link to this section">#</a></h2>
-<p>Idols never compete. They're the show's staff: every episode has a guest judge and a trainer, and the finale has a panel of three judges. Their names are in <code>staff.json</code>. Add a name to the list. Lines starting with <code>---</code> are section labels and are skipped. If a name appears twice, the repeat is ignored.</p>
+<p>Idols never compete. They're the show's staff: every episode has a special trainer and a trainer, and the final live has three special trainers. Their names are in <code>staff.json</code>. Add a name to the list. Lines starting with <code>---</code> are section labels and are skipped. If a name appears twice, the repeat is ignored.</p>
 <pre><code>"--- girl groups ---",
 "Wonyoung", "Yujin",
 "Narin", "Gawon", "Sooin",</code></pre>
-<p>The roles are guest judge, vocal trainer, dance trainer and acting trainer. Each evaluation names its trainer with <code>mentor</code>. For example, dance evaluations get a dance trainer.</p>
+<p>The roles are special trainer, vocal trainer, dance trainer, rap trainer and acting trainer. Each evaluation names its trainer with <code>mentor</code>. For example, dance evaluations get a dance trainer.</p>
 
 <h2 id="timing">Timing and sizes<a class="anchor" href="#timing" aria-label="Link to this section">#</a></h2>
 <p>Settings in <code>src/config.js</code>. Times are in milliseconds.</p>
@@ -118,14 +118,14 @@
   <tr><td><code>LOBBY_MIN_MS</code>, <code>LOBBY_MAX_MS</code></td><td class="num">15,000 / 600,000</td><td>Allowed range for <code>lobby_seconds</code></td></tr>
   <tr><td><code>MAX_CAST</code></td><td class="num">100</td><td>Most players per game</td></tr>
   <tr><td><code>MIN_PLAYERS</code></td><td class="num">2</td><td>Default and lowest <code>min_players</code></td></tr>
-  <tr><td><code>FINALISTS</code></td><td class="num">3</td><td>Trainees in the debut finale</td></tr>
+  <tr><td><code>FINALISTS</code></td><td class="num">3</td><td>Trainees in the final live</td></tr>
   <tr><td><code>RANKING_SIZE</code></td><td class="num">10</td><td>How many trainees the final ranking reveals</td></tr>
-  <tr><td><code>MAX_EPISODES</code></td><td class="num">10</td><td>Most episodes before the finale</td></tr>
+  <tr><td><code>MAX_EPISODES</code></td><td class="num">10</td><td>Most episodes before the final live</td></tr>
   <tr><td><code>T.intro</code>, <code>T.results</code>, <code>T.lipsync</code>, <code>T.tea</code></td><td class="num">15,000</td><td>Pauses between an episode's messages</td></tr>
   <tr><td><code>T.elimination</code></td><td class="num">20,000</td><td>Pause between episodes</td></tr>
-  <tr><td><code>T.finaleBeat</code></td><td class="num">15,000</td><td>Pause between the finale's messages</td></tr>
-  <tr><td><code>FAN_WEIGHT</code></td><td class="num">1.0</td><td>How much fan votes count next to the judges' score</td></tr>
-  <tr><td><code>TEAM_WIN_BONUS</code></td><td class="num">1.5</td><td>Bonus for every member of the winning team</td></tr>
+  <tr><td><code>T.finaleBeat</code></td><td class="num">15,000</td><td>Pause between the final live's messages</td></tr>
+  <tr><td><code>FAN_WEIGHT</code></td><td class="num">1.0</td><td>How much national producer votes count next to the trainers' score</td></tr>
+  <tr><td><code>TEAM_WIN_BONUS</code></td><td class="num">1.5</td><td>Benefit votes for every member of the winning team</td></tr>
   <tr><td><code>TRACK_RECORD_ROWS</code></td><td class="num">30</td><td>Most trainees shown on the leaderboard</td></tr>
   <tr><td><code>GAME_BUDGET_MS</code></td><td class="num">1,800,000</td><td>Hard limit for a whole season (30 minutes)</td></tr>
 </table></div>

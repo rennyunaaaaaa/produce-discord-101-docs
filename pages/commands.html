@@ -10,6 +10,7 @@
   <tr><td><a href="#me"><code>/produce me</code></a></td><td>DM you your career stats, plus your current trainee</td><td>Anyone</td></tr>
   <tr><td><a href="#record"><code>/produce record</code></a></td><td>DM you this season's leaderboard</td><td>Anyone</td></tr>
   <tr><td><a href="#help"><code>/help</code></a> or <code>/produce help</code></td><td>Show a short how-to with links to these docs</td><td>Anyone</td></tr>
+  <tr><td><a href="#refresh"><code>/produce refresh</code></a></td><td>Re-register the bot's slash commands with Discord</td><td>Server managers</td></tr>
 </table></div>
 <p>Joining and leaving use the <strong>📝 Join</strong> button, not a command. See <a href="#join">Joining and leaving</a>.</p>
 <p>The <strong>host</strong> is whoever ran <code>/produce create</code>. <strong>Server managers</strong> are members with the <strong>Manage Server</strong> permission. Replies to commands are only visible to you. Game messages are posted for everyone.</p>
@@ -35,16 +36,16 @@
 <p>Stops the game in this channel at any point, during recruitment or mid-season. The bot posts a message saying who cancelled it.</p>
 
 <h2 id="me">/produce me</h2>
-<p>Sends you a DM with your career stats from every season you've finished, on any server. It works anytime, even when no game is running. If you're in the season running in that channel, the DM also shows your trainee's position, a bar for each of the seven skills, and your record so far.</p>
+<p>Sends you a DM with your career stats from every season you've finished, on any server. It works anytime, even when no game is running. If you're in the season running in that channel, the DM also shows your trainee's position, a bar for each of the eight skills, and your record so far.</p>
 <div class="table-wrap"><table>
   <tr><th>Stat</th><th>What it counts</th></tr>
   <tr><td>Wins</td><td>Seasons you debuted as #1, out of seasons played, with your win rate</td></tr>
   <tr><td>Win streak</td><td>Seasons won in a row right now, and your best streak ever</td></tr>
   <tr><td>Highest placement</td><td>Your best finish, with the cast size (for example #2 of 30)</td></tr>
-  <tr><td>Finales reached</td><td>Seasons you made the debut finale, and how many times you finished #2</td></tr>
+  <tr><td>Final lives reached</td><td>Seasons you made the final live, and how many times you finished #2</td></tr>
   <tr><td>Average placement</td><td>Where you usually finish, as a share of the cast (top 25% means you usually beat three quarters of it)</td></tr>
   <tr><td>Episode #1s, top ranks, near misses</td><td>Episodes you ranked #1, ranked near the top, or only just avoided the bottom</td></tr>
-  <tr><td>Survival battles</td><td>Survival battles won and lost, including the battle for #1</td></tr>
+  <tr><td>Survival stages</td><td>Survival stages won and lost, including the battle for #1</td></tr>
   <tr><td>Trainees outlasted</td><td>Everyone who finished below you, added up over all your seasons</td></tr>
   <tr><td>First and last season</td><td>When you first and most recently played</td></tr>
 </table></div>
@@ -55,3 +56,7 @@
 
 <h2 id="help">/help</h2>
 <p>Shows a short summary of how the game works and the main commands, with buttons that open this documentation: <strong>📖 Documentation</strong>, <strong>🎮 How to play</strong> and <strong>⌨️ Commands</strong>. <code>/produce help</code> gives the same reply. Only you can see it.</p>
+
+<h2 id="refresh">/produce refresh</h2>
+<p>Re-registers <code>/produce</code> and <code>/help</code> with Discord, the same way the bot does when it starts. Use it when the commands look out of date or are missing their newest options, without restarting the bot. Only members with the <strong>Manage Server</strong> permission can use it, and the reply is only visible to you.</p>
+<p>The bot registers its commands in every server, unless <code>GUILD_ID</code> is set (see <a href="self-hosting.html#install">Self-hosting</a>), in which case it registers them in that server only. If the commands still look old afterwards, reload Discord with <strong>Ctrl+R</strong> (<strong>Cmd+R</strong> on a Mac).</p>
