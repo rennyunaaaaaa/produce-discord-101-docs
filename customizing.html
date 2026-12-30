@@ -78,7 +78,7 @@
 <div class="table-wrap"><table>
   <tr><th>File</th><th>Contents</th></tr>
   <tr><td><code>show.json</code></td><td>The show's name, the host, and the host's lines when each episode starts</td></tr>
-  <tr><td><code>trainees.json</code></td><td>Skills, their labels, and the positions with their skill ranges</td></tr>
+  <tr><td><code>trainees.json</code></td><td>Skills, their labels, and the audition lines with their skill ranges and debut positions</td></tr>
   <tr><td><code>evaluations.json</code></td><td>Evaluations, the theme song, photo concepts, team names and grades</td></tr>
   <tr><td><code>songs.json</code></td><td>The songs used in stages and survival stages</td></tr>
   <tr><td><code>performance.json</code></td><td>Hidden strategies, survival stage moves, and the trainers' performance comments</td></tr>
@@ -87,7 +87,7 @@
   <tr><td><code>messages.json</code></td><td>Every message the bot posts, and the <code>/help</code> text</td></tr>
 </table></div>
 <p>Timings, cast sizes and limits are in <code>src/config.js</code>. Restart the bot after editing any of these files.</p>
-<div class="callout warn"><div class="callout-title">Positions decide balance</div>Changing the skill ranges in <code>trainees.json</code> changes how often each position wins. Run the <a href="#simulator">simulator</a> afterwards and check that each one still wins about 8% to 12% of the time.</div>
+<div class="callout warn"><div class="callout-title">Audition lines decide balance</div>Changing the skill ranges in <code>trainees.json</code> changes how often each line wins. Run the <a href="#simulator">simulator</a> afterwards and check that each one still wins about 8% to 12% of the time.</div>
 
 <h2 id="text">Changing text<a class="anchor" href="#text" aria-label="Link to this section">#</a></h2>
 <p>Lines that mention trainees use placeholders. <code>{q}</code> is the trainee being described. <code>{a}</code> and <code>{b}</code> are the two trainees in a backstage moment. The host and show name are <code>{host}</code> and <code>{show}</code>.</p>
@@ -126,6 +126,7 @@
   <tr><td><code>T.finaleBeat</code></td><td class="num">15,000</td><td>Pause between the final live's messages</td></tr>
   <tr><td><code>FAN_WEIGHT</code></td><td class="num">1.0</td><td>How much national producer votes count next to the trainers' score</td></tr>
   <tr><td><code>TEAM_WIN_BONUS</code></td><td class="num">1.5</td><td>Benefit votes for every member of the winning team</td></tr>
+  <tr><td><code>ALL_ROUNDER_CHANCE</code></td><td class="num">0.01</td><td>Each debut member's chance to debut as an All-Rounder instead of Main, Lead or Sub</td></tr>
   <tr><td><code>TRACK_RECORD_ROWS</code></td><td class="num">30</td><td>Most trainees shown on the leaderboard</td></tr>
   <tr><td><code>GAME_BUDGET_MS</code></td><td class="num">1,800,000</td><td>Hard limit for a whole season (30 minutes)</td></tr>
 </table></div>
@@ -137,7 +138,7 @@
 <h2 id="simulator">Testing with the simulator<a class="anchor" href="#simulator" aria-label="Link to this section">#</a></h2>
 <p>After changing anything, run the offline simulator. It plays many seasons in a few seconds without connecting to Discord.</p>
 <pre><code>npm run simulate</code></pre>
-<p>It reports the longest season for 2 to 100 players, how often each position wins, and prints one full sample season so you can read your new text in context. Use <code>npm run simulate -- --quiet</code> for the reports only.</p>
+<p>It reports the longest season for 2 to 100 players, how often each audition line wins, and prints one full sample season so you can read your new text in context. Use <code>npm run simulate -- --quiet</code> for the reports only.</p>
       </article>
 
       <nav class="pager" aria-label="Previous and next pages">
