@@ -61,7 +61,7 @@
 <div class="callout tip"><div class="callout-title">Tip</div>If you change the pauses, also update <code>EPISODE_EST_MS</code> and <code>FINALE_EST_MS</code>, which the planner uses to fit a season into 30 minutes. Then run the simulator to check the worst case.</div>
 
 <h2 id="npcs">Testing with NPCs</h2>
-<p>To test with only a few people, set <code>TEST_NPCS</code> to add that many idol NPCs to every cast. With <code>NPC_SWAP_ON_JOIN</code> on, each player who joins replaces one NPC, so the cast size stays the same. An NPC can never win: the bot always keeps a real player in the running, and a season needs at least one real player to start. Seasons with NPCs aren't saved to career stats. Set <code>TEST_NPCS</code> to 0 to turn NPCs off.</p>
+<p>NPCs are off by default (<code>TEST_NPCS: 0</code>), so every trainee is a real player. To test with only a few people, set <code>TEST_NPCS</code> to add that many idol NPCs to every cast. With <code>NPC_SWAP_ON_JOIN</code> on, each player who joins replaces one NPC, so the cast size stays the same. An NPC can never win: the bot always keeps a real player in the running, and a season needs at least one real player to start. Seasons with NPCs aren't saved to career stats. Set <code>TEST_NPCS</code> to 0 to turn NPCs off.</p>
 
 <h2 id="simulator">Testing with the simulator</h2>
 <p>After changing anything, run the offline simulator. It plays many seasons in a few seconds without connecting to Discord.</p>
